@@ -24,6 +24,7 @@ description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配
 | 需要更强的视觉冲击 | — | [references/design-tokens.md](references/design-tokens.md)「大胆扩展」+ [references/motion.md](references/motion.md)「高冲击选项」 |
 | 版式骨架、安全区、场景原型 | — | [references/layouts.md](references/layouts.md) |
 | 动手前的方案推演、反模板化自检 | — | [references/aesthetic-direction.md](references/aesthetic-direction.md) |
+| 抖音 / 小红书封面、账号内容规划 | — | [references/account-patterns.md](references/account-patterns.md) + `assets/cover-template.html` |
 
 ## 设计语言骨架
 
