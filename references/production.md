@@ -15,6 +15,12 @@
 
 ## 静态图（海报 / 社媒图）
 
+封面（抖音 / 小红书 3:4）用同一套命令，只改画布尺寸：
+
+```bash
+node scripts/render_poster.js --html=cover.html --out=cover.png --w=1080 --h=1440 --scale=2
+```
+
 1. 复制 `assets/poster-template.html` 到工作目录，改文案与数据（模板内已含 token 与分区注释）。
 2. 渲染：
 
