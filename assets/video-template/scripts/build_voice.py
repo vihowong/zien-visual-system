@@ -23,6 +23,8 @@ FFPROBE = os.environ.get("ZIEN_FFPROBE", r"F:\全局工具箱\工具\ffmpeg\ffpr
 
 VOICE = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("ZIEN_VOICE", "zh-CN-XiaoxiaoNeural")
 RATE = sys.argv[2] if len(sys.argv) > 2 else "+8%"
+# 语气微调：亲和/缓和的旁白可以把音高压低一点点（例：ZIEN_TTS_PITCH=-2Hz）
+PITCH = os.environ.get("ZIEN_TTS_PITCH", "+0Hz")
 # edge-tts 需要联网访问微软语音服务；本机如走代理，显式传入（aiohttp 的 env 代理在部分环境不生效）
 PROXY = os.environ.get("ZIEN_TTS_PROXY") or os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
 
@@ -83,7 +85,7 @@ def split_captions(caps, start, end):
 
 async def synth(index, text, path):
     kwargs = {"proxy": PROXY} if PROXY else {}
-    await edge_tts.Communicate(text, VOICE, rate=RATE, **kwargs).save(path)
+    await edge_tts.Communicate(text, VOICE, rate=RATE, pitch=PITCH, **kwargs).save(path)
     return path
 
 

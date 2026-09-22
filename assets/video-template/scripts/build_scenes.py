@@ -8,7 +8,14 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import CHAPTERS  # noqa: E402
+import content as content_data  # noqa: E402
+
+CHAPTERS = content_data.CHAPTERS
+# 品牌联系方式与页脚服务线统一在 content.py 里维护，避免不同项目串号
+PHONE = getattr(content_data, "PHONE", "")
+RAIL = getattr(content_data, "RAIL", "公司注册 · 年度维护 · 做账审计 · 跨境架构")
+BRAND_NAME = getattr(content_data, "BRAND_NAME", "载恩国际商务")
+BRAND_EN = getattr(content_data, "BRAND_EN", "CROSS-BORDER BUSINESS SERVICES")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMP_V = os.path.join(ROOT, "compositions")
@@ -157,6 +164,9 @@ def scene_hero(s):
     ch = s["ch"]
     titles = "".join('<span class="ln">%s</span>' % esc(t) for t in ch["title"])
     chips = "".join("<span>%s</span>" % esc(c) for c in ch["chips"])
+    phr = ch.get("phr", "")
+    phr_html = ('<div class="phr" data-beat="1">%s</div>' % esc(phr)) if phr else ""
+    badge_main, badge_sub = ch.get("badge", ("US", "50 STATES"))
     body = """
       <div class="body">
         <div class="hcard">
@@ -165,15 +175,16 @@ def scene_hero(s):
             <div class="eyebrow" data-beat="0"><span class="dm"></span><span>%s</span><span class="en">%s</span></div>
             <h1 data-beat="0">%s</h1>
             <div class="en2" data-beat="1">%s</div>
-            <div class="phr" data-beat="1">全流程中文对接 · 远程办理 · 全美 50 州受理</div>
+            %s
           </div>
           <div class="hright">
-            <div class="usbadge" data-beat="2"><b>US</b><span>50 STATES</span></div>
+            <div class="usbadge" data-beat="2"><b>%s</b><span>%s</span></div>
           </div>
         </div>
         <div class="chips" data-beat="2">%s</div>
       </div>
-""" % (esc(ch["kicker"]), esc(ch["en"]), titles, esc(ch["sub"]), chips)
+""" % (esc(ch["kicker"]), esc(ch["en"]), titles, esc(ch["sub"]), phr_html,
+       esc(badge_main), esc(badge_sub), chips)
     css = """
     .t-hero .hcard{position:relative;flex:0 0 auto;border-radius:40px;padding:64px 50px;overflow:hidden;
       background:linear-gradient(158deg,#12395c 0%,var(--navy) 52%,var(--navy-deep) 100%);}
@@ -198,8 +209,9 @@ def scene_hero(s):
     .t-hero .usbadge b{font-family:var(--num);font-size:76px;font-weight:700;line-height:1;}
     .t-hero .usbadge span{font-family:var(--num);font-size:15px;font-weight:700;letter-spacing:1.6px;}
     .t-hero .chips{margin-top:24px;display:flex;gap:16px;flex-wrap:wrap;}
-    .t-hero .chips span{border:2px solid var(--navy);border-radius:999px;padding:16px 30px;font-size:26px;
-      font-weight:700;letter-spacing:1.4px;color:var(--navy);}
+    /* hero 永远是深底，标签用浅色描边 + 白字，否则深蓝压深蓝等于隐形 */
+    .t-hero .chips span{border:2px solid rgba(255,255,255,.42);border-radius:999px;padding:16px 30px;font-size:26px;
+      font-weight:700;letter-spacing:1.4px;color:#fff;}
     @media (min-aspect-ratio: 1/1){
       .t-hero .hcard{padding:48px 54px;display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:center;}
       .t-hero .hleft{height:auto;}
@@ -574,7 +586,17 @@ def build_scene(s, W, H):
     beats = {}
     for ln in s["lines"]:
         beats[ln["i"]] = max(0.0, round(ln["start"] - s["start"] - 0.16, 3))
-    beat_list = [beats.get(i, 0.0) for i in range(len(s["lines"]))]
+    # 画面上的 data-beat 数量常常多于台词条数（例如 3 句台词要驱动 4 个 beat）。
+    # 多出来的 beat 按剩余时间均分，元素才不会全部堆在 0 秒、顺序也不会乱。
+    max_beat = max([int(x) for x in re.findall(r'data-beat="(\d+)"', body)] or [0])
+    n_lines = len(s["lines"])
+    last_beat = max(beats.values()) if beats else 0.0
+    if max_beat >= n_lines:
+        span = max(0.6, s["dur"] - 0.4 - last_beat)
+        steps = max_beat - n_lines + 2
+        for k in range(n_lines, max_beat + 1):
+            beats[k] = round(min(last_beat + (k - n_lines + 1) * (span / steps), s["dur"] - 0.4), 3)
+    beat_list = [beats.get(i, 0.0) for i in range(max_beat + 1)]
     a, b = s["start"] / TOTAL, s["end"] / TOTAL
     js = """
       var tl = gsap.timeline({ paused: true });
@@ -610,13 +632,13 @@ def build_scene(s, W, H):
             <div class="hdr">
               <span class="mk"></span>
               <span class="div"></span>
-              <span class="nm"><b>载恩国际商务</b><span>U.S. BUSINESS SERVICES</span></span>
+              <span class="nm"><b>%(brand_name)s</b><span>%(brand_en)s</span></span>
               <span class="chap"><i></i><b>%(no)s / %(tno)s</b></span>
             </div>
             %(body)s
             <div class="capzone"></div>
             <div class="rail">
-              <span>美国公司注册 · 银行开户 · EIN 税号 · 跨境配套</span>
+              <span>%(rail)s</span>
               <span class="ph">%(phone)s</span>
             </div>
             <div class="prog"><i id="%(id)s-prog"></i></div>
@@ -631,7 +653,9 @@ def build_scene(s, W, H):
     return markup % dict(fonts=FONT_FACE, tokens=TOKENS, base=BASE, css=css, id=ch["id"], cls=cls,
                          W=W, H=H,
                          no=ch["no"], tno="%02d" % len(CHAPTERS), body=body,
-                         phone=esc(ch.get("phone", "+86 173 2403 6671")), js=js)
+                         brand_name=esc(BRAND_NAME), brand_en=esc(BRAND_EN),
+                         rail=esc(ch.get("rail", RAIL)),
+                         phone=esc(ch.get("phone", PHONE)), js=js)
 
 
 def build_captions(W, H):
