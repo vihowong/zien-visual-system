@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>载恩视觉系统 · 海报模板</title>
+<style>
+  /* ============================================================
+     载恩视觉系统 · 竖屏海报模板 1080 × 1920（2 倍输出 2160 × 3840）
+     替换点：搜索「替换」两个字。
+     logo：把品牌 logo 命名为 logo-zaien.png 放在同目录（深底用 logo-zaien-reverse.png）。
+     自检：node render_poster.js --html=poster.html --out=poster.png --measure
+     注意：内容超长时优先整块删掉（并排卡或数据阶梯），不要压缩主视觉卡片——
+     量尺寸输出里的 summary.compressedBlocks 必须为空数组。
+     ============================================================ */
+  :root{
+    --navy:#10304F; --navy-deep:#0A2136; --navy-2:#173E63;
+    --yellow:#FFD400; --paper:#F1F3F5; --card:#FFFFFF;
+    --ink:#14283B; --ink-soft:#5A6B7C; --muted:#8B98A6;
+    --green:#12B981; --red:#E4483B;
+    --hair:rgba(16,48,79,.12); --hair-w:rgba(255,255,255,.16);
+    --font-cn:"HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    --num:"Bahnschrift","Segoe UI",sans-serif;
+    --pad:64px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#8C8880;}
+  body{font-family:var(--font-cn);-webkit-font-smoothing:antialiased;}
+  .poster{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);
+    display:flex;flex-direction:column;}
+  .dots{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(16,48,79,.16) 1.4px,rgba(16,48,79,0) 1.5px);
+    background-size:34px 34px;}
+  .grain{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:.04;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23g)'/></svg>");}
+
+  /* ---------- 页眉 替换：logo / 公司名 / 主题 ---------- */
+  .header{position:relative;z-index:5;flex:0 0 108px;display:flex;align-items:center;gap:22px;
+    padding:0 var(--pad);border-bottom:1px solid var(--hair);}
+  .header .logo{height:48px;width:auto;display:block;}
+  .header .div{width:1px;height:46px;background:var(--hair);}
+  .header .nm b{display:block;font-size:26px;font-weight:700;letter-spacing:3px;color:var(--navy);}
+  .header .nm span{display:block;margin-top:6px;font-family:var(--num);font-size:14px;font-weight:600;
+    letter-spacing:2.4px;color:var(--ink-soft);}
+  .header .topic{margin-left:auto;display:flex;align-items:center;gap:12px;}
+  .header .topic span{font-size:22px;font-weight:700;letter-spacing:3px;color:var(--navy);}
+  .header .topic i{width:14px;height:14px;background:var(--yellow);}
+
+  /* ---------- 主视觉卡片 ---------- */
+  .hero{margin:24px var(--pad) 0;border-radius:40px;overflow:hidden;padding:38px 48px 32px;
+    background:linear-gradient(158deg,#12395c 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff;}
+  .hero .eyebrow{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:700;
+    letter-spacing:5px;color:var(--yellow);}
+  .hero .eyebrow .dm{width:14px;height:14px;background:var(--yellow);transform:rotate(45deg);}
+  .hero .eyebrow .en{margin-left:auto;font-family:var(--num);font-size:16px;font-weight:600;
+    letter-spacing:2.6px;color:rgba(255,255,255,.64);}
+  .hero h1{margin-top:22px;font-size:84px;line-height:1.12;font-weight:700;letter-spacing:4px;}
+  .hero h1 .ln{display:block;}
+  .hero .en2{margin-top:20px;font-family:var(--num);font-size:19px;font-weight:600;letter-spacing:3px;
+    color:rgba(255,255,255,.66);}
+  .hero .sub{margin-top:18px;font-size:29px;line-height:1.55;color:rgba(255,255,255,.8);}
+  .hero .sub b{color:#fff;}
+  .hero .stats{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--hair-w);}
+  .hero .st{padding:20px 0 0 24px;border-left:1px solid var(--hair-w);}
+  .hero .st:first-child{border-left:none;padding-left:0;}
+  .hero .st .k{display:block;font-size:21px;font-weight:500;letter-spacing:2px;color:rgba(255,255,255,.66);}
+  .hero .st .v{display:block;margin-top:12px;font-family:var(--num);font-size:42px;font-weight:700;
+    font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .hero .st .v small{font-family:var(--font-cn);font-size:18px;font-weight:600;margin-left:5px;
+    color:rgba(255,255,255,.74);}
+  .hero .st .v.g{color:var(--green);}
+  .hero .st .v.y{color:var(--yellow);}
+
+  /* ---------- 小节标题 ---------- */
+  .sec{margin:16px var(--pad) 10px;display:flex;align-items:baseline;gap:14px;}
+  .sec .dm{width:12px;height:12px;background:var(--yellow);transform:rotate(45deg);align-self:center;}
+  .sec .cn{font-size:30px;font-weight:700;letter-spacing:2.4px;color:var(--navy);}
+  .sec .en{font-family:var(--num);font-size:15px;font-weight:600;letter-spacing:2.6px;color:var(--ink-soft);}
+  .sec .ln{flex:1;height:1px;background:var(--hair);}
+  .sec .meta{font-size:19px;letter-spacing:1.4px;color:var(--ink-soft);}
+
+  /* ---------- 卡片组 ---------- */
+  .wide{margin:0 var(--pad);display:flex;align-items:center;gap:24px;background:var(--card);
+    border-radius:28px;padding:24px 28px;box-shadow:0 6px 24px rgba(16,48,79,.07);}
+  .wide .no{flex:0 0 auto;width:76px;height:76px;border-radius:22px;background:var(--navy);color:var(--yellow);
+    font-family:var(--num);font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .wide h3{font-size:32px;font-weight:700;letter-spacing:1.4px;color:var(--navy);}
+  .wide p{margin-top:8px;font-size:25px;line-height:1.5;color:var(--ink-soft);}
+  .wide .tag{margin-left:auto;border:2px solid var(--navy);border-radius:999px;padding:12px 22px;
+    font-size:22px;font-weight:700;letter-spacing:1.2px;color:var(--navy);white-space:nowrap;}
+
+  .row{margin:16px var(--pad) 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .half{background:var(--card);border-radius:28px;padding:26px 28px;box-shadow:0 6px 24px rgba(16,48,79,.07);}
+  .half h3{font-size:32px;font-weight:700;letter-spacing:1.2px;color:var(--navy);}
+  .half p{margin-top:12px;font-size:24px;line-height:1.55;color:var(--ink-soft);}
+  .half.dark{background:var(--navy);}
+  .half.dark h3{color:#fff;}
+  .half.dark p{color:rgba(255,255,255,.76);}
+
+  /* ---------- 数据阶梯（费用递增类内容） ---------- */
+  .ladder{margin:0 var(--pad);background:var(--card);border-radius:28px;padding:32px 34px;
+    box-shadow:0 6px 24px rgba(16,48,79,.07);}
+  .ladder .hd{display:flex;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--hair);padding-bottom:12px;}
+  .ladder .hd b{font-size:28px;font-weight:700;color:var(--navy);}
+  .ladder .hd span{font-size:20px;color:var(--ink-soft);}
+  .ladder .r{display:grid;grid-template-columns:300px 1fr 220px;align-items:center;gap:20px;padding:9px 0;}
+  .ladder .r .k{font-size:25px;color:var(--ink-soft);}
+  .ladder .r .track{height:26px;border-radius:9px;background:#EDF0F3;overflow:hidden;}
+  .ladder .r .track i{display:block;height:100%;border-radius:9px;background:var(--navy-2);}
+  .ladder .r .v{text-align:right;font-family:var(--num);font-size:32px;font-weight:700;color:var(--navy);
+    font-variant-numeric:tabular-nums;}
+  .ladder .r.safe .track i{background:var(--green);}
+  .ladder .r.safe .v{color:var(--green);}
+  .ladder .r.max .track i{background:var(--red);}
+  .ladder .r.max .v{color:var(--red);}
+
+  /* ---------- 行动带 ---------- */
+  .cta{margin:18px var(--pad) 0;background:var(--yellow);border-radius:28px;padding:22px 30px;
+    display:flex;align-items:center;gap:28px;}
+  .cta .lb{font-size:26px;font-weight:700;letter-spacing:2px;color:var(--navy);}
+  .cta .tx{margin-top:12px;font-size:25px;line-height:1.5;color:rgba(16,48,79,.84);max-width:560px;}
+  .cta .rgt{margin-left:auto;text-align:right;padding-left:26px;border-left:1px solid rgba(16,48,79,.22);}
+  .cta .rgt .k{font-size:20px;font-weight:700;letter-spacing:1.8px;color:rgba(16,48,79,.72);}
+  .cta .rgt .ph{margin-top:8px;font-family:var(--num);font-size:44px;font-weight:700;color:var(--navy);
+    font-variant-numeric:tabular-nums;}
+
+  /* ---------- 页脚 ---------- */
+  .footer{margin-top:auto;background:var(--navy-deep);color:#fff;padding:28px var(--pad) 26px;
+    display:flex;flex-direction:column;}
+  .footer .rail{width:96px;height:4px;background:var(--yellow);}
+  .footer .top{margin-top:22px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
+  .footer .lb{font-size:20px;font-weight:700;letter-spacing:4px;color:var(--yellow);}
+  .footer .big{margin-top:14px;font-family:var(--num);font-size:52px;font-weight:700;line-height:1;}
+  .footer .rt{text-align:right;}
+  .footer .rt img{height:44px;width:auto;}
+  .footer .rt .cn{margin-top:14px;font-size:22px;font-weight:600;letter-spacing:1.8px;
+    color:rgba(255,255,255,.8);}
+  .footer .bar{margin-top:16px;border-top:1px solid var(--hair-w);padding-top:12px;display:flex;
+    justify-content:space-between;font-size:19px;letter-spacing:1.2px;color:rgba(255,255,255,.72);}
+  .footer .bar .mut{font-size:18px;color:rgba(255,255,255,.6);text-align:right;}
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="dots"></div>
+  <div class="grain"></div>
+
+  <!-- 页眉：替换 logo、公司名、主题 -->
+  <header class="header" data-block>
+    <img class="logo" src="logo-zaien.png" alt="品牌 logo">
+    <span class="div"></span>
+    <div class="nm">
+      <b>载恩国际商务</b>
+      <span>CROSS-BORDER BUSINESS SERVICES</span>
+    </div>
+    <div class="topic"><span>主题标签</span><i></i></div>
+  </header>
+
+  <!-- 主视觉：替换眉标、主标题、副标题、三条数据 -->
+  <section class="hero" data-block>
+    <div class="eyebrow"><span class="dm"></span><span>眉标 · 一句话主题</span><span class="en">EYEBROW</span></div>
+    <h1><span class="ln">主标题第一行</span><span class="ln">主标题第二行</span></h1>
+    <div class="en2">ENGLISH SUBTITLE LINE</div>
+    <div class="sub">副标题：把最重要的那句结论写在这里，<b>关键条件加粗</b>。</div>
+    <div class="stats">
+      <div class="st"><span class="k">数据标签一</span><span class="v g">42<small>单位</small></span></div>
+      <div class="st"><span class="k">数据标签二</span><span class="v">HK$3,480<small>上限</small></span></div>
+      <div class="st"><span class="k">数据标签三</span><span class="v y">HK$300<small>/ 年</small></span></div>
+    </div>
+  </section>
+
+  <div class="sec" data-block>
+    <span class="dm"></span><span class="cn">小节标题</span><span class="en">SECTION</span>
+    <span class="ln"></span><span class="meta">右侧备注</span>
+  </div>
+
+  <!-- 通栏卡：替换编号、标题、说明、右侧标签 -->
+  <div class="wide" data-block>
+    <div class="no">01</div>
+    <div>
+      <h3>通栏卡片标题</h3>
+      <p>一句说明，把这条信息的条件和结果讲清楚。</p>
+    </div>
+    <div class="tag">标签</div>
+  </div>
+
+  <!-- 并排卡：深底卡代表核心结论，同一行只放一张 -->
+  <div class="row" data-block>
+    <div class="half">
+      <h3>支撑信息</h3>
+      <p>把背景、做法或注意事项写在这里。</p>
+    </div>
+    <div class="half dark">
+      <h3>核心结论</h3>
+      <p>深底卡用来强调读者最该记住的那一条。</p>
+    </div>
+  </div>
+
+  <div class="sec" data-block>
+    <span class="dm"></span><span class="cn">数据阶梯</span><span class="en">LADDER</span>
+    <span class="ln"></span><span class="meta">金额单位</span>
+  </div>
+
+  <!-- 数据阶梯：条宽与金额成比例，最后一条标红 -->
+  <section class="ladder" data-block>
+    <div class="hd"><b>费用 / 罚款递增</b><span>金额单位</span></div>
+    <div class="r safe"><span class="k">区间一</span><span class="track"><i style="width:4%"></i></span><span class="v">0</span></div>
+    <div class="r"><span class="k">区间二</span><span class="track"><i style="width:25%"></i></span><span class="v">870</span></div>
+    <div class="r"><span class="k">区间四</span><span class="track"><i style="width:75%"></i></span><span class="v">2,610</span></div>
+    <div class="r max"><span class="k">区间五</span><span class="track"><i style="width:100%"></i></span><span class="v">3,480</span></div>
+  </section>
+
+  <!-- 行动带：替换行动标题、说明、联系方式 -->
+  <section class="cta" data-block>
+    <div>
+      <div class="lb">立即行动 · 标题</div>
+      <div class="tx">一句说明：读者需要准备什么，我们会帮他做什么。</div>
+    </div>
+    <div class="rgt">
+      <div class="k">微信 / WhatsApp · 同号</div>
+      <div class="ph">+86 000 0000 0000</div>
+    </div>
+  </section>
+
+  <!-- 页脚：替换服务线条目与免责声明 -->
+  <footer class="footer" data-block>
+    <span class="rail"></span>
+    <div class="top">
+      <div>
+        <div class="lb">咨询 · CONTACT</div>
+        <div class="big">+86 000 0000 0000</div>
+      </div>
+      <div class="rt">
+        <img src="logo-zaien-reverse.png" alt="品牌 logo">
+        <div class="cn">公司全称（深圳）有限公司</div>
+      </div>
+    </div>
+    <div class="bar">
+      <span>服务线一 · 服务线二 · 服务线三 · 服务线四</span>
+      <span class="mut">本海报内容仅供参考<br>具体方案以实际洽谈为准</span>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
