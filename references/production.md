@@ -1,0 +1,80 @@
+# 生产流程 · 从素材到成片
+
+## 环境事实（本机）
+
+| 依赖 | 位置 / 用法 |
+| --- | --- |
+| Chrome | `C:\Program Files\Google\Chrome\Application\chrome.exe` |
+| FFmpeg / FFprobe | `F:\全局工具箱\工具\ffmpeg\ffmpeg.exe`、`ffprobe.exe` |
+| HyperFrames CLI | `npx hyperframes@latest …`（工程内 pin 版本，渲染前可 `upgrade --project . --check`） |
+| 渲染浏览器 | 渲染前设置 `$env:HYPERFRAMES_BROWSER_PATH="C:\Program Files\Google\Chrome\Application\chrome.exe"`，否则会尝试联网下载 headless shell |
+| TTS | `edge-tts`（Python）。本机需走代理：`$env:HTTPS_PROXY="http://127.0.0.1:7897"`；脚本会把该变量显式传给 edge-tts（也可单独用 `ZIEN_TTS_PROXY`）。若报 `getaddrinfo failed`，说明代理没生效，检查代理端口 |
+| 配音音色 | `zh-CN-XiaoxiaoNeural`，`rate` 用 `+2%`（讲解）到 `+15%`（快节奏广告） |
+
+模板自检状态：`assets/poster-template.html` 渲染后 `compressedBlocks` 为空、无溢出；`assets/video-template` 生成的工程可以直接跑通 `build_voice.py → build_scenes.py → hyperframes check`（0 error / 0 warning，对比度 81/81）。改动模板后请重跑这两条自检。
+
+## 静态图（海报 / 社媒图）
+
+1. 复制 `assets/poster-template.html` 到工作目录，改文案与数据（模板内已含 token 与分区注释）。
+2. 渲染：
+
+```bash
+node scripts/render_poster.js --html=poster.html --out=poster.png --w=1080 --h=1920 --scale=2
+node scripts/render_poster.js --html=poster.html --out=poster.png --measure   # 只量尺寸不截图
+```
+
+3. `--measure` 会输出每个区块的自然高度、实际高度与溢出元素。**先修溢出，再看美观**：正常输出里 `overflow` 应该是空的。
+4. 对比度用眼睛过一遍清单：浅底小字是否够深、黄字是否出现在浅底、深底小字透明度是否 ≥0.64。
+5. 需要微信 / 抖音用时，同时导一张 JPG：`quality=93, subsampling=0`。
+
+## 视频（HyperFrames 工程）
+
+```bash
+python scripts/init_video_project.py <project-name> --dest <工作目录>   # 生成工程骨架
+# 编辑 <project>/scripts/content.py —— 唯一内容源（台词 + 字幕 + 画面数据）
+python <project>/scripts/build_voice.py zh-CN-XiaoxiaoNeural +2%        # 配音 + 去静音 + 拼接 + 字幕排期
+python <project>/scripts/build_scenes.py --orient=v                     # 生成竖屏 compositions/ + index.html
+python <project>/scripts/build_scenes.py --orient=h                     # 生成横屏 compositions-16x9/ + index.html
+npx hyperframes check                                                    # 必须 0 error / 0 warning
+npx hyperframes snapshot --at 8,45,90,140                                # 抽帧肉眼确认
+npx hyperframes render --quality looks --fps 30 --output renders/final.mp4
+```
+
+关键约定：
+
+- `scripts/content.py` 是唯一内容源：每个章节 = 一个场景（`scene` 字段决定原型），每条 `line` = 一句配音 + 一到多条字幕；改文案只改这里。
+- 场景文件由 `build_scenes.py` 生成，不要手改生成物；改版式就改生成器里的模板函数。
+- 一个工程只有一个 `index.html`。竖屏 / 横屏通过 `--orient` 切换生成，不要同时留两个根文件（lint 会报 `multiple_root_compositions`）。
+- 配音时长决定节拍：先跑 `build_voice.py` 拿到 `assets/audio/schedule.json`，场景切点取「下一章第一句起点 - 0.3s」。
+- 字幕轨是**一个**子合成（`data-track-kind="captions"`），场景各占一条 graphics 轨，音频单独一轨；转场覆盖层与字幕层用 CSS `z-index` 分层（转场 50、字幕 80）。
+
+### 配音台本写法
+
+- 一条配音对应一句字幕；口语化、短句、不用书面语。
+- 单条 ≤ 26 个汉字；整片字数 ≈ 目标秒数 × 4.5（例如 170s ≈ 760 字）。
+- 数字写成读法：「三千四百八十」而不是「3480」；但 `EIN`、`BOI`、`LLC` 这类缩写写成字母间隔（`E I N`）更稳。
+- 电话号写成 `加八六，一七三，二四零三，六六七一` 这类读法，避免机器念错。
+
+### 字幕与音轨
+
+- 逐句生成 → `silenceremove` 掐掉首尾静音 → 按固定间隔拼接（句间 0.26s、章间 0.70s、片头留白 0.40s）。
+- 字幕时间 = 该句在音轨中的真实起止；一句里有多条字幕时，按字数比例切分并提前 0.06s 显示。
+- 每条字幕结束必须硬切：`tl.to(...{opacity:0})` + `tl.set(..., {opacity:0})`，并在构建时自检（结束时不得仍然可见）。
+
+## 交付门槛
+
+| 检查 | 通过标准 |
+| --- | --- |
+| `hyperframes lint` | 0 error；`composition_file_too_large` 之类 warning 可接受但要说明 |
+| `hyperframes check` | Lint / Runtime / Layout / Motion 全 0，Contrast 全过 |
+| 布局审计报错 | 溢出与遮挡要么修，要么用 `data-layout-allow-overflow` / `data-layout-allow-occlusion` 明确标注为有意设计 |
+| 抽帧 | 每一场的 hero frame（元素最多那一帧）都要看一眼：标题不折行成孤字、字幕不压内容、深底卡片里的文字不是同色 |
+| 成片 | 用 `ffprobe` 确认分辨率、帧率、时长、音轨，并用 `volumedetect` 确认旁白有声（mean 约 -22dB） |
+
+## 常见坑
+
+- **子合成根节点**：`data-width/height` 必须写；根节点只用 `#root` 声明定位，其余样式写成 `.sc .xxx` 后代选择器，避免多个子合成互相污染。
+- **资源路径**：子合成里的图片 / 字体路径要写**项目根相对路径**（`assets/...`），不能写 `../assets/...`。
+- **字体**：每个用到的 `font-family` 都要有 `@font-face`（用 `src: local(...)`），否则 lint 报 `font_family_without_font_face`。
+- **场景留白**：长视频单场 15–25s，务必给字幕留固定保留带，并把内容在剩余空间里垂直居中，否则画面下半部会空一大块。
+- **深色卡片文字**：浅色场景里的深底卡片必须显式写文字颜色（例：`.phone{color:#fff}`），否则继承场景文字色导致"字看不见"。
