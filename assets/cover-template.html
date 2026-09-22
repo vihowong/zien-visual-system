@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>载恩视觉系统 · 抖音封面模板（3:4）</title>
+<style>
+  /* ============================================================
+     载恩视觉系统 · 抖音封面模板 1080 × 1440（3:4，抖音推荐比例）
+     默认演示「速查表型」——账号里播放最高的一类内容。
+
+     四种封面原型的切换方式（详见 references/account-patterns.md）：
+       A 速查表型：本文件默认结构（眉标 + 大标题 + 表格 + 品牌条）
+       B 概念卡型：把 .rows 换成 .concept（巨型术语 + 一句解释 + 点阵图示）
+       C 亮黄提醒：给 .cover 加 class="cover alert"，主体换成两行超大字
+       D 品牌落版：给 .cover 加 class="cover brand"，主体换成 logo + 主张 + 服务线
+
+     logo：把品牌 logo 命名为 logo-zaien.png 放在同目录。
+     自检：node render_poster.js --html=cover.html --out=cover.png --w=1080 --h=1440 --measure
+     ============================================================ */
+  :root{
+    --navy:#10304F; --navy-deep:#0A2136; --navy-2:#173E63;
+    --yellow:#FFD400; --paper:#F1F3F5; --card:#FFFFFF;
+    --ink:#14283B; --ink-soft:#5A6B7C; --muted:#8B98A6;
+    --green:#12B981; --red:#E4483B;
+    --hair:rgba(16,48,79,.12); --hair-w:rgba(255,255,255,.16);
+    --font-cn:"HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    --num:"Bahnschrift","Segoe UI",sans-serif;
+    --pad:56px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#8C8880;}
+  body{font-family:var(--font-cn);-webkit-font-smoothing:antialiased;}
+  .cover{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--paper);
+    display:flex;flex-direction:column;padding:var(--pad);}
+  .dots{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(rgba(16,48,79,.16) 1.4px,rgba(16,48,79,0) 1.5px);
+    background-size:32px 32px;}
+  .cover.alert{background:var(--yellow);}
+  .cover.alert .dots{background-image:radial-gradient(rgba(16,48,79,.14) 1.4px,rgba(0,0,0,0) 1.5px);}
+  .cover.brand{background:linear-gradient(165deg,#12395c 0%,var(--navy) 55%,var(--navy-deep) 100%);}
+  .cover.brand .dots{background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,rgba(0,0,0,0) 1.5px);}
+
+  /* ---------- 页眉：logo + 主题 ---------- */
+  .head{position:relative;z-index:3;flex:0 0 84px;display:flex;align-items:center;gap:18px;}
+  .head img{height:44px;width:auto;}
+  .head .div{width:1px;height:38px;background:var(--hair);}
+  .cover.brand .head .div{background:var(--hair-w);}
+  .head .nm b{display:block;font-size:24px;font-weight:700;letter-spacing:2.6px;color:var(--navy);}
+  .cover.brand .head .nm b{color:#fff;}
+  .head .nm span{display:block;margin-top:5px;font-family:var(--num);font-size:13px;font-weight:600;
+    letter-spacing:2px;color:var(--ink-soft);}
+  .cover.brand .head .nm span{color:rgba(255,255,255,.62);}
+  .head .topic{margin-left:auto;display:flex;align-items:center;gap:12px;}
+  .head .topic b{font-size:21px;font-weight:700;letter-spacing:2.6px;color:var(--navy);}
+  .cover.brand .head .topic b{color:var(--yellow);}
+  .head .topic i{width:14px;height:14px;background:var(--yellow);}
+
+  /* ---------- 主标题区 ---------- */
+  .title{position:relative;z-index:3;margin-top:34px;}
+  .title .eyebrow{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;
+    letter-spacing:4px;color:var(--navy);}
+  .title .eyebrow .dm{width:13px;height:13px;background:var(--yellow);transform:rotate(45deg);}
+  .title h1{margin-top:20px;font-size:88px;line-height:1.16;font-weight:700;letter-spacing:2px;color:var(--navy);}
+  .title h1 em{font-style:normal;font-family:var(--num);color:var(--navy);background:var(--yellow);
+    border-radius:12px;padding:0 16px 8px;margin-right:6px;}
+  .title .sub{margin-top:18px;font-size:28px;line-height:1.5;color:var(--ink-soft);}
+
+  /* ---------- A 速查表 ---------- */
+  .card{position:relative;z-index:3;margin-top:26px;flex:1 1 auto;background:var(--card);
+    border-radius:28px;box-shadow:0 8px 26px rgba(16,48,79,.08);padding:10px 30px;overflow:hidden;}
+  .rows{display:flex;flex-direction:column;height:100%;}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:17px 0;border-top:1px solid var(--hair);}
+  .row:first-child{border-top:none;}
+  .row .k{font-size:27px;font-weight:600;color:var(--navy);letter-spacing:.4px;}
+  .row .k small{display:block;margin-top:5px;font-family:var(--num);font-size:13px;font-weight:600;
+    letter-spacing:1.4px;color:var(--muted);}
+  .row .v{font-family:var(--num);font-size:30px;font-weight:700;color:var(--navy);letter-spacing:.4px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .row.hot .v{color:var(--red);}
+
+  /* ---------- B 概念卡（备用） ---------- */
+  .concept{display:none;position:relative;z-index:3;margin-top:26px;flex:1 1 auto;
+    background:var(--card);border-radius:28px;box-shadow:0 8px 26px rgba(16,48,79,.08);
+    padding:48px 40px;flex-direction:column;justify-content:center;}
+  .concept .big{font-family:var(--num);font-size:190px;font-weight:700;line-height:.9;color:var(--navy);}
+  .concept .big em{font-style:normal;color:var(--yellow);}
+  .concept .ds{margin-top:26px;font-size:32px;line-height:1.55;color:var(--ink-soft);}
+
+  /* ---------- 底部品牌条 ---------- */
+  .bar{position:relative;z-index:3;flex:0 0 auto;margin-top:22px;display:flex;align-items:center;
+    justify-content:space-between;gap:20px;border-top:1px solid var(--hair);padding-top:18px;}
+  .cover.brand .bar{border-top-color:var(--hair-w);}
+  .bar .l{font-size:24px;font-weight:700;letter-spacing:1.6px;color:var(--navy);}
+  .cover.brand .bar .l{color:#fff;}
+  .bar .r{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:1.4px;
+    color:var(--navy);}
+  .bar .r i{width:12px;height:12px;background:var(--yellow);}
+
+  /* ---------- C 亮黄提醒（备用） ---------- */
+  .alertbody{display:none;position:relative;z-index:3;flex:1 1 auto;flex-direction:column;
+    justify-content:center;}
+  .alertbody .big{margin-top:20px;font-size:132px;line-height:1.1;font-weight:700;letter-spacing:3px;color:var(--navy);}
+  .alertbody .big em{font-style:normal;background:var(--navy);color:var(--yellow);border-radius:14px;
+    padding:0 18px 10px;}
+  .alertbody .note{margin-top:30px;font-size:30px;line-height:1.55;color:rgba(16,48,79,.8);}
+
+  /* ---------- D 品牌落版（备用） ---------- */
+  .brandbody{display:none;position:relative;z-index:3;flex:1 1 auto;flex-direction:column;justify-content:center;}
+  .brandbody img{height:88px;width:auto;}
+  .brandbody .claim{margin-top:44px;font-size:96px;line-height:1.2;font-weight:700;letter-spacing:3px;color:#fff;}
+  .brandbody .lines{margin-top:40px;display:flex;flex-direction:column;gap:16px;}
+  .brandbody .lines div{font-size:30px;font-weight:700;letter-spacing:1.4px;color:rgba(255,255,255,.86);}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="dots"></div>
+
+  <!-- 页眉 -->
+  <header class="head">
+    <img src="logo-zaien.png" alt="载恩国际商务 ZIEN">
+    <span class="div"></span>
+    <div class="nm">
+      <b>载恩国际商务</b>
+      <span>HONG KONG · U.S. BUSINESS SERVICES</span>
+    </div>
+    <div class="topic"><b>香港银行速查</b><i></i></div>
+  </header>
+
+  <!-- 主标题：数字前置 + 一句一件事 -->
+  <div class="title">
+    <div class="eyebrow"><span class="dm"></span><span>建议截图保存</span></div>
+    <h1><em>20 家</em>香港银行<br>内地免费转接客服</h1>
+    <div class="sub">账户查询、业务咨询、交易授权，直接打这些号码。</div>
+  </div>
+
+  <!-- A 速查表型主体：5–9 行，行高一致；超过 9 行会被卡片裁掉，请拆成第二张封面 -->
+  <section class="card">
+    <div class="rows">
+      <div class="row"><span class="k">交通银行<small>BANK OF COMMUNICATIONS</small></span><span class="v">95559</span></div>
+      <div class="row"><span class="k">招商永隆<small>CMB WING LUNG BANK</small></span><span class="v">400-882-2388</span></div>
+      <div class="row"><span class="k">建设银行<small>CCB</small></span><span class="v">400-199-5533</span></div>
+      <div class="row"><span class="k">华侨银行<small>OCBC</small></span><span class="v">400-120-0498</span></div>
+      <div class="row"><span class="k">富邦银行<small>FUBON BANK</small></span><span class="v">10800-152-1090</span></div>
+      <div class="row hot"><span class="k">星展银行<small>DBS BANK</small></span><span class="v">400-842-7929</span></div>
+      <div class="row"><span class="k">南洋商业银行<small>NCB</small></span><span class="v">400-880-0878</span></div>
+      <div class="row"><span class="k">创兴银行<small>CHONG HING BANK</small></span><span class="v">400-120-0779</span></div>
+      <div class="row"><span class="k">蚂蚁银行<small>ANT BANK</small></span><span class="v">400-102-3228</span></div>
+    </div>
+  </section>
+
+  <!-- B 概念卡型主体（默认隐藏）
+  <section class="concept">
+    <div class="big">AC<em>H</em></div>
+    <div class="ds">美国自动清算系统，批量、低成本、1–3 个工作日到账，适合企业与平台之间的付款。</div>
+  </section>
+  -->
+
+  <!-- C 亮黄提醒主体（默认隐藏，给 .cover 加 class="alert" 后启用）
+  <section class="alertbody">
+    <div class="big">42 天<em>免罚</em></div>
+    <div class="note">香港公司周年申报，超过 42 天开始罚款，最高 HK$3,480。</div>
+  </section>
+  -->
+
+  <!-- D 品牌落版主体（默认隐藏，给 .cover 加 class="brand" 后启用）
+  <section class="brandbody">
+    <img src="logo-zaien-reverse.png" alt="ZIEN">
+    <div class="claim">香港公司与<br>跨境架构</div>
+    <div class="lines">
+      <div>01 香港公司注册</div>
+      <div>02 银行开户</div>
+      <div>03 年审 · 审计 · 报税</div>
+    </div>
+  </section>
+  -->
+
+  <!-- 底部品牌条：固定出现，长期积累识别 -->
+  <footer class="bar">
+    <span class="l">载恩国际商务（深圳）有限公司</span>
+    <span class="r"><i></i>跨境商务服务</span>
+  </footer>
+</div>
+</body>
+</html>
