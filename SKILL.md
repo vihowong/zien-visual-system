@@ -9,19 +9,21 @@ description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配
 编辑部式网格与模块化卡片，数据可视化驱动的信息表达，可选高冲击动效。
 色板不是设计出来的，是从账号 47 条作品封面实测推导的（见 [references/design-tokens.md](references/design-tokens.md)）。
 
-## 四条底线
+## 五条底线
 
 1. **一屏一个重点。** 先定信息层级（谁最重要），再选版式和装饰。装饰永远服务信息。
 2. **数字必须来自素材。** 金额、期限、机构名一律取自用户提供的内容或公开来源；不发明数字，不夸大，不做承诺性表述。
 3. **黄只给重点。** 品牌黄只用于关键数字、CTA、进度条；绿 / 红只承担"数据安全 / 数据警示"的语义，不做装饰色。
 4. **画面与文案不出现联系方式。** 电话、微信、二维码、账号一律不上画面，也不写进平台文案（含封面、页脚、图注、标签）；
    需要留资时改成站内动作（评论区互动、收藏提示）。这条对所有图文与视频成品生效。
+5. **logo 每个成品只出现一次。** 放在页眉或封面左上；其余位置（页脚、落版、水印）一律用文字品牌条
+   「载恩国际商务 · ZIEN INTERNATIONAL BUSINESS」代替。
 
 ## 路径选择
 
 | 需求 | 走哪条路 | 先读什么 |
 | --- | --- | --- |
-| 海报 / 长图 / 社媒静态图 | HTML → PNG | [references/production.md](references/production.md)「静态图」+ `assets/poster-template.html`（示例起点，可自由重排） |
+| 海报 / 长图 / 社媒静态图 | HTML → PNG | [references/production.md](references/production.md)「静态图」+ `assets/poster-template.html`（**标准骨架，默认照它排**） |
 | 短视频（竖屏或横屏、带配音与字幕） | HyperFrames 工程 | [references/production.md](references/production.md)「视频」+ `scripts/init_video_project.py` |
 | 只调配色 / 字体 / 版式细节 | — | [references/design-tokens.md](references/design-tokens.md)、[references/typography.md](references/typography.md) |
 | 不确定内容该怎么排 | — | [references/content-mapping.md](references/content-mapping.md) |
@@ -32,9 +34,16 @@ description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配
 
 ## 设计语言骨架
 
+- **标准骨架（八段，默认）**：① 页眉（logo ＋ 公司名 ＋ 右侧主题标签）② 墨蓝主视觉卡（眉标 → 主标题两行 →
+  英文小标 → 副标题 → 三条数据）③ 小节标题 ④ 通栏卡（编号方块 ＋ 标题 ＋ 一句说明 ＋ 标签）
+  ⑤ 并排卡（左白卡＝支撑信息，右墨蓝卡＝核心结论）⑥ 小节标题 ⑦ 数据阶梯（条宽与数值成比例，峰值标红）
+  ⑧ 黄底收尾带（站内动作）＋ 墨蓝页脚（服务线 · 公司名 · 文字品牌条 · 免责）。
+  直接复制 `assets/poster-template.html`，替换文案与数据即可；示意渲染色稿见 `assets/poster-template-preview.png`。
+- **什么时候才换骨架**：内容确实是纯流程、纯对照、纯长清单，八段结构装不下时——换之前先读
+  [references/layouts.md](references/layouts.md) 的判断表，换完仍要满足下面所有底线。骨架可换，底线不换。
 - **底色三种形态**：纸白 `#F8F8F8` 浅底 / 墨蓝 `#0B1C36` 深底 / 品牌黄满底——一次只用一种，靠"深色页与浅色页交替"出节奏。
-- **版式不预设模板**：页眉多高、主视觉多宽、有没有卡片、先放什么后放什么，都按当次内容重新判断——只保留平台硬约束与可读性底线，见 [references/layouts.md](references/layouts.md)。
-- **承载方式可选**：卡片（白卡 / 藏青卡，圆角 20–44px）只是语汇之一，也可以用通栏表、中轴对读、时间轴、裸排版加 hairline。
+- **承载方式**：以卡片为主（白卡 / 墨蓝卡，圆角 20–44px）；骨架之外需要变化时，可用通栏表、中轴对读、时间轴、裸排版加 hairline。
+- **同一骨架三种底色**：浅底＝`<div class="poster">`、深底＝`.poster.dark`、满黄＝`.poster.alert`；换 class 即换形态，深底会自动换反白 logo、满黄会自动把收尾带转墨蓝。渲染色稿见 `assets/poster-template-preview*.png / .jpg`。
 - **对齐精度**：所有元素对齐同一条边（竖屏边距 56–64px，横屏 64–72px）；小标签用小字号 + 大字号间距 + 全大写英文。
 - **编辑部细节**：章节索引（菱形 / 方形编号）、hairline 分隔线、点阵底纹、全局进度条。
 - **数据优先**：能用条、格、计数表达的内容，不要写成一段话。

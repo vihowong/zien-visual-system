@@ -5,12 +5,25 @@
 <title>载恩视觉系统 · 海报模板</title>
 <style>
   /* ============================================================
-     载恩视觉系统 · 竖屏海报模板 1080 × 1920（2 倍输出 2160 × 3840）
-     替换点：搜索「替换」两个字。
-     logo：把品牌 logo 命名为 logo-zaien.png 放在同目录（深底用 logo-zaien-reverse.png）。
+     载恩视觉系统 · 标准骨架（竖屏海报 1080 × 1920，2 倍输出 2160 × 3840）
+     八段结构，从上到下：
+       ① 页眉   logo ＋ 公司名 ＋ 右侧主题标签（黄方块收尾）
+       ② 主视觉 墨蓝卡：眉标 → 主标题两行 → 英文小标 → 副标题 → 三条数据
+       ③ 小节标题（菱形标记 ＋ 中文 ＋ 英文小标 ＋ hairline ＋ 右侧备注）
+       ④ 通栏卡（编号方块 ＋ 标题 ＋ 一句说明 ＋ 右侧标签）
+       ⑤ 并排卡（左侧白卡＝支撑信息，右侧墨蓝卡＝核心结论；同一行只放一张深底卡）
+       ⑥ 小节标题 ＋ ⑦ 数据阶梯（条宽与数值成比例，峰值标红）
+       ⑧ 收尾：黄底小结带（站内动作）＋ 墨蓝页脚（服务线 · 公司名 · 免责）
+     两条硬规则：
+       · 全图不放任何联系方式（电话 / 微信 / 二维码 / 账号），收尾只写站内动作
+       · logo 全图只出现一次（页眉），页脚用文字品牌条代替
+     替换点：搜索「替换」两个字。logo 文件命名为 logo-zaien.png 放在同目录。
      自检：node render_poster.js --html=poster.html --out=poster.png --measure
-     注意：内容超长时优先整块删掉（并排卡或数据阶梯），不要压缩主视觉卡片——
-     量尺寸输出里的 summary.compressedBlocks 必须为空数组。
+     内容超长时优先整块删掉（并排卡或数据阶梯），不要压缩主视觉卡片——
+      量尺寸输出里的 summary.compressedBlocks 必须为空数组。
+     三种底色形态（同一骨架，换一个 class 即可）：
+       浅底＝默认；深底＝给 .poster 加 class="dark"；满黄＝给 .poster 加 class="alert"。
+       形态由内容定（见 references/design-tokens.md 第六节），一次只用一种。
      ============================================================ */
   :root{
     --navy:#0B1C36; --navy-deep:#061225; --navy-2:#16305A;
@@ -37,6 +50,7 @@
   .header{position:relative;z-index:5;flex:0 0 108px;display:flex;align-items:center;gap:22px;
     padding:0 var(--pad);border-bottom:1px solid var(--hair);}
   .header .logo{height:48px;width:auto;display:block;}
+  .header .logo.dark-only{display:none;}
   .header .div{width:1px;height:46px;background:var(--hair);}
   .header .nm b{display:block;font-size:26px;font-weight:700;letter-spacing:3px;color:var(--navy);}
   .header .nm span{display:block;margin-top:6px;font-family:var(--num);font-size:14px;font-weight:600;
@@ -47,7 +61,7 @@
 
   /* ---------- 主视觉卡片 ---------- */
   .hero{margin:24px var(--pad) 0;border-radius:40px;overflow:hidden;padding:38px 48px 32px;
-    background:linear-gradient(158deg,#12395c 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff;}
+    background:linear-gradient(158deg,var(--navy-2) 0%,var(--navy) 52%,var(--navy-deep) 100%);color:#fff;}
   .hero .eyebrow{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:700;
     letter-spacing:5px;color:var(--yellow);}
   .hero .eyebrow .dm{width:14px;height:14px;background:var(--yellow);transform:rotate(45deg);}
@@ -114,30 +128,76 @@
   .ladder .r.max .track i{background:var(--red);}
   .ladder .r.max .v{color:var(--red);}
 
-  /* ---------- 行动带 ---------- */
+  /* ---------- 收尾带：黄底，只写站内动作，不放联系方式 ---------- */
   .cta{margin:18px var(--pad) 0;background:var(--yellow);border-radius:28px;padding:22px 30px;
     display:flex;align-items:center;gap:28px;}
   .cta .lb{font-size:26px;font-weight:700;letter-spacing:2px;color:var(--navy);}
-  .cta .tx{margin-top:12px;font-size:25px;line-height:1.5;color:rgba(11,28,54,.84);max-width:560px;}
+  .cta .tx{margin-top:12px;font-size:25px;line-height:1.5;color:rgba(11,28,54,.84);max-width:640px;}
   .cta .rgt{margin-left:auto;text-align:right;padding-left:26px;border-left:1px solid rgba(11,28,54,.22);}
   .cta .rgt .k{font-size:20px;font-weight:700;letter-spacing:1.8px;color:rgba(11,28,54,.72);}
-  .cta .rgt .ph{margin-top:8px;font-family:var(--num);font-size:44px;font-weight:700;color:var(--navy);
-    font-variant-numeric:tabular-nums;}
+  .cta .rgt .keep{display:inline-block;margin-top:12px;background:var(--navy);color:#fff;font-size:22px;
+    font-weight:700;letter-spacing:2.6px;border-radius:999px;padding:14px 26px;}
 
-  /* ---------- 页脚 ---------- */
+  /* ---------- 页脚：服务线 ＋ 公司名 ＋ 免责（不放联系方式，不重复 logo） ---------- */
   .footer{margin-top:auto;background:var(--navy-deep);color:#fff;padding:28px var(--pad) 26px;
     display:flex;flex-direction:column;}
   .footer .rail{width:96px;height:4px;background:var(--yellow);}
   .footer .top{margin-top:22px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
   .footer .lb{font-size:20px;font-weight:700;letter-spacing:4px;color:var(--yellow);}
-  .footer .big{margin-top:14px;font-family:var(--num);font-size:52px;font-weight:700;line-height:1;}
+  .footer .lines{margin-top:14px;font-size:24px;font-weight:600;letter-spacing:1.4px;
+    color:rgba(255,255,255,.88);}
   .footer .rt{text-align:right;}
-  .footer .rt img{height:44px;width:auto;}
-  .footer .rt .cn{margin-top:14px;font-size:22px;font-weight:600;letter-spacing:1.8px;
-    color:rgba(255,255,255,.8);}
+  .footer .rt .cn{font-size:22px;font-weight:600;letter-spacing:1.8px;color:rgba(255,255,255,.84);}
+  .footer .rt .en{margin-top:10px;font-family:var(--num);font-size:13px;font-weight:600;letter-spacing:2px;
+    color:rgba(255,255,255,.64);}
   .footer .bar{margin-top:16px;border-top:1px solid var(--hair-w);padding-top:12px;display:flex;
     justify-content:space-between;font-size:19px;letter-spacing:1.2px;color:rgba(255,255,255,.72);}
   .footer .bar .mut{font-size:18px;color:rgba(255,255,255,.6);text-align:right;}
+
+  /* ============================================================
+     底色形态切换：同一骨架换一个 class
+       .poster.dark  → 深底（墨蓝铺满，数据压在深底上）
+       .poster.alert → 满黄（品牌黄铺满，文字用墨蓝）
+     ============================================================ */
+  .poster.dark{background:var(--navy);}
+  /* 深底必须换反白 logo：深色 logo 压在墨蓝上等于看不见 */
+  .poster.dark .header .logo.light-only{display:none;}
+  .poster.dark .header .logo.dark-only{display:block;height:48px;}
+  .poster.dark .dots{background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,rgba(255,255,255,0) 1.5px);}
+  .poster.dark .header{border-bottom-color:var(--hair-w);}
+  .poster.dark .header .nm b,.poster.dark .header .topic span{color:#fff;}
+  .poster.dark .header .nm span{color:rgba(255,255,255,.64);}
+  .poster.dark .header .div{background:var(--hair-w);}
+  .poster.dark .sec .cn{color:#fff;}
+  .poster.dark .sec .en,.poster.dark .sec .meta{color:rgba(255,255,255,.64);}
+  .poster.dark .sec .ln{background:var(--hair-w);}
+  .poster.dark .hero{background:rgba(255,255,255,.06);border:1px solid var(--hair-w);}
+  .poster.dark .wide,.poster.dark .half,.poster.dark .ladder{background:var(--navy-2);box-shadow:none;}
+  .poster.dark .wide h3,.poster.dark .half h3,.poster.dark .ladder .hd b{color:#fff;}
+  .poster.dark .wide p,.poster.dark .half p,.poster.dark .ladder .r .k{color:rgba(255,255,255,.76);}
+  .poster.dark .wide .tag{border-color:var(--yellow);color:var(--yellow);}
+  .poster.dark .ladder .hd{border-bottom-color:var(--hair-w);}
+  .poster.dark .ladder .r .track{background:rgba(255,255,255,.16);}
+  .poster.dark .ladder .r .track i{background:rgba(255,255,255,.52);}
+  .poster.dark .ladder .r.safe .track i{background:var(--green);}
+  .poster.dark .ladder .r.max .track i{background:var(--red);}
+  .poster.dark .ladder .r .v{color:#fff;}
+  .poster.dark .half.dark{background:rgba(255,255,255,.18);}
+
+  .poster.alert{background:var(--yellow);}
+  .poster.alert .dots{background-image:radial-gradient(rgba(11,28,54,.14) 1.4px,rgba(11,28,54,0) 1.5px);}
+  .poster.alert .header .topic i{background:var(--navy);}
+  .poster.alert .wide,.poster.alert .half,.poster.alert .ladder,.poster.alert .sec .ln{background:var(--card);}
+  /* 满黄底上，核心结论卡必须保持深底，否则白字会压在白卡上 */
+  .poster.alert .half.dark{background:var(--navy);}
+  .poster.alert .half.dark h3{color:#fff;}
+  .poster.alert .half.dark p{color:rgba(255,255,255,.76);}
+  .poster.alert .cta{background:var(--navy);}
+  .poster.alert .cta .lb,.poster.alert .cta .tx{color:#fff;}
+  .poster.alert .cta .tx{color:rgba(255,255,255,.84);}
+  .poster.alert .cta .rgt{border-left-color:var(--hair-w);}
+  .poster.alert .cta .rgt .k{color:rgba(255,255,255,.72);}
+  .poster.alert .cta .rgt .keep{background:var(--yellow);color:var(--navy-deep);}
 </style>
 </head>
 <body>
@@ -147,7 +207,9 @@
 
   <!-- 页眉：替换 logo、公司名、主题 -->
   <header class="header" data-block>
-    <img class="logo" src="logo-zaien.png" alt="品牌 logo">
+    <!-- 浅底用深色 logo，深底用反白 logo；两者切换由 .poster.dark 自动处理 -->
+    <img class="logo light-only" src="logo-zaien.png" alt="品牌 logo">
+    <img class="logo dark-only" src="logo-zaien-reverse.png" alt="品牌 logo">
     <span class="div"></span>
     <div class="nm">
       <b>载恩国际商务</b>
@@ -206,37 +268,37 @@
     <div class="hd"><b>费用 / 罚款递增</b><span>金额单位</span></div>
     <div class="r safe"><span class="k">区间一</span><span class="track"><i style="width:4%"></i></span><span class="v">0</span></div>
     <div class="r"><span class="k">区间二</span><span class="track"><i style="width:25%"></i></span><span class="v">870</span></div>
-    <div class="r"><span class="k">区间四</span><span class="track"><i style="width:75%"></i></span><span class="v">2,610</span></div>
-    <div class="r max"><span class="k">区间五</span><span class="track"><i style="width:100%"></i></span><span class="v">3,480</span></div>
+    <div class="r"><span class="k">区间三</span><span class="track"><i style="width:75%"></i></span><span class="v">2,610</span></div>
+    <div class="r max"><span class="k">区间四</span><span class="track"><i style="width:100%"></i></span><span class="v">3,480</span></div>
   </section>
 
-  <!-- 行动带：替换行动标题、说明、联系方式 -->
+  <!-- 收尾带（黄底）：替换小结标题与说明；右侧只写站内动作，不放联系方式 -->
   <section class="cta" data-block>
     <div>
-      <div class="lb">立即行动 · 标题</div>
+      <div class="lb">小结 · 标题</div>
       <div class="tx">一句说明：读者需要准备什么，我们会帮他做什么。</div>
     </div>
     <div class="rgt">
       <div class="k">站内动作 · 评论区互动</div>
-      <div class="ph">+86 000 0000 0000</div>
+      <span class="keep">建议收藏</span>
     </div>
   </section>
 
-  <!-- 页脚：替换服务线条目与免责声明 -->
+  <!-- 页脚：替换服务线与公司名；不放联系方式，不重复 logo -->
   <footer class="footer" data-block>
     <span class="rail"></span>
     <div class="top">
       <div>
         <div class="lb">服务 · SERVICES</div>
-        <div class="big">+86 000 0000 0000</div>
+        <div class="lines">服务线一 · 服务线二 · 服务线三 · 服务线四</div>
       </div>
       <div class="rt">
-        <img src="logo-zaien-reverse.png" alt="品牌 logo">
-        <div class="cn">公司全称（深圳）有限公司</div>
+        <div class="cn">载恩国际商务（深圳）有限公司</div>
+        <div class="en">ZIEN INTERNATIONAL BUSINESS</div>
       </div>
     </div>
     <div class="bar">
-      <span>服务线一 · 服务线二 · 服务线三 · 服务线四</span>
+      <span>载恩国际商务 · ZIEN INTERNATIONAL BUSINESS</span>
       <span class="mut">本海报内容仅供参考<br>具体方案以实际洽谈为准</span>
     </div>
   </footer>
