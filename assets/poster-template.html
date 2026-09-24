@@ -138,6 +138,18 @@
   .footer .bar{margin-top:16px;border-top:1px solid var(--hair-w);padding-top:12px;display:flex;
     justify-content:space-between;font-size:19px;letter-spacing:1.2px;color:rgba(255,255,255,.72);}
   .footer .bar .mut{font-size:18px;color:rgba(255,255,255,.6);text-align:right;}
+
+  /* ---------- 表面处理：霓虹发光字 / 玻璃拟态（references/design-tokens.md 第七节）----------
+     用法：给文字加 .neon，给卡片加 .glass。
+     纪律：.neon 只在深底、一屏一处、字号 ≥ 32px；.glass 背后必须有真实背景、一屏一层。 */
+  .neon{font-weight:700;letter-spacing:1px;
+    text-shadow:0 0 6px rgba(255,212,0,.55),0 0 22px rgba(255,212,0,.30);}
+  .glass{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);
+    backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);
+    border-radius:24px;}
+  .glass.on-light{background:rgba(11,28,54,.06);border-color:rgba(11,28,54,.10);}
+  /* 紫粉坡道底（第四种底色形态）：亮段文字换墨蓝 */
+  .violet-ground{background:linear-gradient(160deg,#3A2470 0%,#6B3FC4 42%,#B44FC8 70%,#FF7BA8 100%);}
 </style>
 </head>
 <body>

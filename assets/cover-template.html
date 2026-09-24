@@ -8,11 +8,15 @@
      载恩视觉系统 · 抖音封面模板 1080 × 1440（3:4，抖音推荐比例）
      默认演示「速查表型」——账号里播放最高的一类内容。
 
-     四种封面原型的切换方式（详见 references/account-patterns.md）：
+    四种封面原型的切换方式（详见 references/account-patterns.md）：
        A 速查表型：本文件默认结构（眉标 + 大标题 + 表格 + 品牌条）
        B 概念卡型：把 .rows 换成 .concept（巨型术语 + 一句解释 + 点阵图示）
        C 亮黄提醒：给 .cover 加 class="cover alert"，主体换成两行超大字
        D 品牌落版：给 .cover 加 class="cover brand"，主体换成 logo + 主张 + 服务线
+
+     底色形态（references/design-tokens.md 第六节）：
+       浅底＝默认；深底＝给 .cover 加 class="cover dark"；满黄＝class="cover alert" 时自动切换；
+       紫粉坡道＝给 .cover 加 class="cover violet"（深紫→紫→紫粉→粉，亮段文字自动换墨蓝）
 
      logo：把品牌 logo 命名为 logo-zaien.png 放在同目录。
      自检：node render_poster.js --html=cover.html --out=cover.png --w=1080 --h=1440 --measure
@@ -104,6 +108,19 @@
   .alertbody .big em{font-style:normal;background:var(--navy);color:var(--yellow);border-radius:14px;
     padding:0 18px 10px;}
   .alertbody .note{margin-top:30px;font-size:30px;line-height:1.55;color:rgba(11,28,54,.8);}
+
+  /* ---------- 底色形态：紫粉坡道 Violet Dusk ---------- */
+  .cover.violet{background:linear-gradient(160deg,#3A2470 0%,#6B3FC4 42%,#B44FC8 70%,#FF7BA8 100%);}
+  .cover.violet .kicker,.cover.violet h1,.cover.violet .sub{color:#fff;}
+  .cover.violet .brandbar{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.18);
+    backdrop-filter:blur(16px) saturate(120%);}
+  .cover.violet .brandbar b,.cover.violet .brandbar span{color:rgba(255,255,255,.9);}
+  /* 亮段（粉）上的文字必须换墨蓝：白字在 #FF7BA8 上只有约 2.5:1 */
+  .cover.violet .pink-zone{color:var(--navy);}
+  /* 底部品牌条落在粉色端，给一层深墨蓝落区，白字才立得住 */
+  .cover.violet .bar{border-top-color:rgba(255,255,255,.28);background:rgba(11,28,54,.42);
+    border-radius:14px;padding:14px 18px;margin-top:22px;}
+  .cover.violet .bar .l,.cover.violet .bar .r{color:#fff;}
 
   /* ---------- D 品牌落版（备用） ---------- */
   .brandbody{display:none;position:relative;z-index:3;flex:1 1 auto;flex-direction:column;justify-content:center;}
