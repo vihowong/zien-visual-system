@@ -84,6 +84,11 @@
 
 三种形态都可以用于**封面、海报、宣传图、信息图与视频**——形态由内容定，不受成品类型限制。
 
+落地写法与切换步骤见 [layouts.md](layouts.md) 第零节：同一份 `assets/poster-template.html`，
+把根元素 `<div class="poster">` 换成 `class="poster dark"` / `class="poster alert"`，
+深底的反白 logo、半透明卡片、白色阶梯填充，和满黄的墨蓝收尾带、深底结论卡都由这层 class 自动接管；
+一次要三版对照就跑 `scripts/render_poster_variants.ps1`。
+
 ## 七、不要做
 
 - 紫粉渐变、霓虹发光字、玻璃拟态、emoji 当图标——这些是 AI 感的主要来源。

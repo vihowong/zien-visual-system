@@ -29,6 +29,24 @@
 三张渲染色稿：`assets/poster-template-preview.png`（浅底默认）、`-preview-dark.jpg`、`-preview-alert.jpg`。
 形态由内容决定，一个成品只用一种。
 
+**怎么切：只动根元素这一行 class，段内结构、文字、间距全都不用改。**
+
+1. 手改＋重跑（最常用）
+   - 把源文件里 `<div class="poster">` 改成 `<div class="poster dark">` 或 `<div class="poster alert">`；
+   - 再跑一次渲染：`node scripts/render_poster.js --html=poster.html --out=poster.png --w=1080 --h=1920 --scale=2`。
+2. 一次出三版对照（先看效果再定稿）
+   - `pwsh -File scripts/render_poster_variants.ps1 -Html poster.html -OutDir .\out`
+   - 自动产出 `poster.png`、`poster-dark.png`、`poster-alert.png`；脚本会先把 class 归一回默认，所以已经设成深底的源文件也能再跑一遍出齐三版。
+3. 只调颜色、不换形态
+   - 仍然挂在根元素下写补充规则，例如 `.poster.dark .my-block { … }`，不要直接改骨架的公共样式。
+
+两条边界，踩过就知道：
+
+- 变体 CSS 只认骨架里已有的 class。**自己新增的区块不会自动反色**，要补一条 `.poster.dark .你的class` / `.poster.alert .你的class` 规则。
+- 内联写死的颜色不会翻转（`style="color:#0B1C36"` 在深底上就是看不见）。骨架里不要内联颜色，需要例外时单独给深底补覆盖。
+
+变体规则写在 `assets/poster-template.html` 的 `.poster.dark` / `.poster.alert` 两段里，要加形态或调细节都改那里。
+
 **什么时候换骨架**：内容确实是纯流程、纯对照、纯长清单，八段装不下时（例如六步开户流程、A/B 双栏对读、
 十项文件规格表）。换之前先回答下面的三问，换完仍要满足第四、五节的底线。
 
