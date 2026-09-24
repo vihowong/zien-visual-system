@@ -78,7 +78,8 @@
 
 「暖金强冲击」的做法与边界见 [layouts.md](layouts.md) 的 `warm-cover`、
 配色与对比度规则见 [design-tokens.md](design-tokens.md) 的 Warm Gold；参照样张 `assets/reference/warm-gold-cover-reference.png`。
-它适合**一条一主题**的推广贴，不适合承载速查表这类高信息密度内容——那种仍然走「速查表 / 浅底表格」。
+它同样可以承载速查表：暖金只做页眉段与落版段，表格区回到白卡，
+也就是「暖金开场 + 白卡信息」的节奏（见 [layouts.md](layouts.md) 的形态对照表）。
 
 ## 六、标题与标签规则（同样来自数据）
 
