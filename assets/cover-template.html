@@ -18,11 +18,11 @@
      自检：node render_poster.js --html=cover.html --out=cover.png --w=1080 --h=1440 --measure
      ============================================================ */
   :root{
-    --navy:#10304F; --navy-deep:#0A2136; --navy-2:#173E63;
-    --yellow:#FFD400; --paper:#F1F3F5; --card:#FFFFFF;
+    --navy:#0B1C36; --navy-deep:#061225; --navy-2:#16305A;
+    --yellow:#FFD400; --paper:#F8F8F8; --card:#FFFFFF;
     --ink:#14283B; --ink-soft:#5A6B7C; --muted:#8B98A6;
     --green:#12B981; --red:#E4483B;
-    --hair:rgba(16,48,79,.12); --hair-w:rgba(255,255,255,.16);
+    --hair:rgba(11,28,54,.12); --hair-w:rgba(255,255,255,.16);
     --font-cn:"HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
     --num:"Bahnschrift","Segoe UI",sans-serif;
     --pad:56px;
@@ -33,10 +33,10 @@
   .cover{position:relative;width:1080px;height:1440px;overflow:hidden;background:var(--paper);
     display:flex;flex-direction:column;padding:var(--pad);}
   .dots{position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background-image:radial-gradient(rgba(16,48,79,.16) 1.4px,rgba(16,48,79,0) 1.5px);
+    background-image:radial-gradient(rgba(11,28,54,.16) 1.4px,rgba(11,28,54,0) 1.5px);
     background-size:32px 32px;}
   .cover.alert{background:var(--yellow);}
-  .cover.alert .dots{background-image:radial-gradient(rgba(16,48,79,.14) 1.4px,rgba(0,0,0,0) 1.5px);}
+  .cover.alert .dots{background-image:radial-gradient(rgba(11,28,54,.14) 1.4px,rgba(0,0,0,0) 1.5px);}
   .cover.brand{background:linear-gradient(165deg,#12395c 0%,var(--navy) 55%,var(--navy-deep) 100%);}
   .cover.brand .dots{background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,rgba(0,0,0,0) 1.5px);}
 
@@ -67,7 +67,7 @@
 
   /* ---------- A 速查表 ---------- */
   .card{position:relative;z-index:3;margin-top:26px;flex:1 1 auto;background:var(--card);
-    border-radius:28px;box-shadow:0 8px 26px rgba(16,48,79,.08);padding:10px 30px;overflow:hidden;}
+    border-radius:28px;box-shadow:0 8px 26px rgba(11,28,54,.08);padding:10px 30px;overflow:hidden;}
   .rows{display:flex;flex-direction:column;height:100%;}
   .row{display:flex;align-items:center;justify-content:space-between;gap:20px;
     padding:17px 0;border-top:1px solid var(--hair);}
@@ -81,7 +81,7 @@
 
   /* ---------- B 概念卡（备用） ---------- */
   .concept{display:none;position:relative;z-index:3;margin-top:26px;flex:1 1 auto;
-    background:var(--card);border-radius:28px;box-shadow:0 8px 26px rgba(16,48,79,.08);
+    background:var(--card);border-radius:28px;box-shadow:0 8px 26px rgba(11,28,54,.08);
     padding:48px 40px;flex-direction:column;justify-content:center;}
   .concept .big{font-family:var(--num);font-size:190px;font-weight:700;line-height:.9;color:var(--navy);}
   .concept .big em{font-style:normal;color:var(--yellow);}
@@ -103,7 +103,7 @@
   .alertbody .big{margin-top:20px;font-size:132px;line-height:1.1;font-weight:700;letter-spacing:3px;color:var(--navy);}
   .alertbody .big em{font-style:normal;background:var(--navy);color:var(--yellow);border-radius:14px;
     padding:0 18px 10px;}
-  .alertbody .note{margin-top:30px;font-size:30px;line-height:1.55;color:rgba(16,48,79,.8);}
+  .alertbody .note{margin-top:30px;font-size:30px;line-height:1.55;color:rgba(11,28,54,.8);}
 
   /* ---------- D 品牌落版（备用） ---------- */
   .brandbody{display:none;position:relative;z-index:3;flex:1 1 auto;flex-direction:column;justify-content:center;}

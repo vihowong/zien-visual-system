@@ -13,11 +13,11 @@
      量尺寸输出里的 summary.compressedBlocks 必须为空数组。
      ============================================================ */
   :root{
-    --navy:#10304F; --navy-deep:#0A2136; --navy-2:#173E63;
-    --yellow:#FFD400; --paper:#F1F3F5; --card:#FFFFFF;
+    --navy:#0B1C36; --navy-deep:#061225; --navy-2:#16305A;
+    --yellow:#FFD400; --paper:#F8F8F8; --card:#FFFFFF;
     --ink:#14283B; --ink-soft:#5A6B7C; --muted:#8B98A6;
     --green:#12B981; --red:#E4483B;
-    --hair:rgba(16,48,79,.12); --hair-w:rgba(255,255,255,.16);
+    --hair:rgba(11,28,54,.12); --hair-w:rgba(255,255,255,.16);
     --font-cn:"HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
     --num:"Bahnschrift","Segoe UI",sans-serif;
     --pad:64px;
@@ -28,7 +28,7 @@
   .poster{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);
     display:flex;flex-direction:column;}
   .dots{position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background-image:radial-gradient(rgba(16,48,79,.16) 1.4px,rgba(16,48,79,0) 1.5px);
+    background-image:radial-gradient(rgba(11,28,54,.16) 1.4px,rgba(11,28,54,0) 1.5px);
     background-size:34px 34px;}
   .grain{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:.04;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23g)'/></svg>");}
@@ -80,7 +80,7 @@
 
   /* ---------- 卡片组 ---------- */
   .wide{margin:0 var(--pad);display:flex;align-items:center;gap:24px;background:var(--card);
-    border-radius:28px;padding:24px 28px;box-shadow:0 6px 24px rgba(16,48,79,.07);}
+    border-radius:28px;padding:24px 28px;box-shadow:0 6px 24px rgba(11,28,54,.07);}
   .wide .no{flex:0 0 auto;width:76px;height:76px;border-radius:22px;background:var(--navy);color:var(--yellow);
     font-family:var(--num);font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;}
   .wide h3{font-size:32px;font-weight:700;letter-spacing:1.4px;color:var(--navy);}
@@ -89,7 +89,7 @@
     font-size:22px;font-weight:700;letter-spacing:1.2px;color:var(--navy);white-space:nowrap;}
 
   .row{margin:16px var(--pad) 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-  .half{background:var(--card);border-radius:28px;padding:26px 28px;box-shadow:0 6px 24px rgba(16,48,79,.07);}
+  .half{background:var(--card);border-radius:28px;padding:26px 28px;box-shadow:0 6px 24px rgba(11,28,54,.07);}
   .half h3{font-size:32px;font-weight:700;letter-spacing:1.2px;color:var(--navy);}
   .half p{margin-top:12px;font-size:24px;line-height:1.55;color:var(--ink-soft);}
   .half.dark{background:var(--navy);}
@@ -98,7 +98,7 @@
 
   /* ---------- 数据阶梯（费用递增类内容） ---------- */
   .ladder{margin:0 var(--pad);background:var(--card);border-radius:28px;padding:32px 34px;
-    box-shadow:0 6px 24px rgba(16,48,79,.07);}
+    box-shadow:0 6px 24px rgba(11,28,54,.07);}
   .ladder .hd{display:flex;align-items:baseline;justify-content:space-between;
     border-bottom:1px solid var(--hair);padding-bottom:12px;}
   .ladder .hd b{font-size:28px;font-weight:700;color:var(--navy);}
@@ -118,9 +118,9 @@
   .cta{margin:18px var(--pad) 0;background:var(--yellow);border-radius:28px;padding:22px 30px;
     display:flex;align-items:center;gap:28px;}
   .cta .lb{font-size:26px;font-weight:700;letter-spacing:2px;color:var(--navy);}
-  .cta .tx{margin-top:12px;font-size:25px;line-height:1.5;color:rgba(16,48,79,.84);max-width:560px;}
-  .cta .rgt{margin-left:auto;text-align:right;padding-left:26px;border-left:1px solid rgba(16,48,79,.22);}
-  .cta .rgt .k{font-size:20px;font-weight:700;letter-spacing:1.8px;color:rgba(16,48,79,.72);}
+  .cta .tx{margin-top:12px;font-size:25px;line-height:1.5;color:rgba(11,28,54,.84);max-width:560px;}
+  .cta .rgt{margin-left:auto;text-align:right;padding-left:26px;border-left:1px solid rgba(11,28,54,.22);}
+  .cta .rgt .k{font-size:20px;font-weight:700;letter-spacing:1.8px;color:rgba(11,28,54,.72);}
   .cta .rgt .ph{margin-top:8px;font-family:var(--num);font-size:44px;font-weight:700;color:var(--navy);
     font-variant-numeric:tabular-nums;}
 
@@ -217,7 +217,7 @@
       <div class="tx">一句说明：读者需要准备什么，我们会帮他做什么。</div>
     </div>
     <div class="rgt">
-      <div class="k">微信 / WhatsApp · 同号</div>
+      <div class="k">站内动作 · 评论区互动</div>
       <div class="ph">+86 000 0000 0000</div>
     </div>
   </section>
@@ -227,7 +227,7 @@
     <span class="rail"></span>
     <div class="top">
       <div>
-        <div class="lb">咨询 · CONTACT</div>
+        <div class="lb">服务 · SERVICES</div>
         <div class="big">+86 000 0000 0000</div>
       </div>
       <div class="rt">
