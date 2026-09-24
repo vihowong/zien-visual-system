@@ -21,7 +21,8 @@
 node scripts/render_poster.js --html=cover.html --out=cover.png --w=1080 --h=1440 --scale=2
 ```
 
-1. 复制 `assets/poster-template.html` 到工作目录，改文案与数据（模板内已含 token 与分区注释）。
+1. 从 `assets/poster-template.html` 起手（示例起点，内含 token 与注释）。**它是起点不是骨架**：
+   按当次内容重排结构，删掉用不上的分区，不必为了套它而改动内容层级。
 2. 渲染：
 
 ```bash

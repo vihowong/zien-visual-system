@@ -19,20 +19,21 @@ description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配
 
 | 需求 | 走哪条路 | 先读什么 |
 | --- | --- | --- |
-| 海报 / 长图 / 社媒静态图 | HTML → PNG | [references/production.md](references/production.md)「静态图」+ `assets/poster-template.html` |
+| 海报 / 长图 / 社媒静态图 | HTML → PNG | [references/production.md](references/production.md)「静态图」+ `assets/poster-template.html`（示例起点，可自由重排） |
 | 短视频（竖屏或横屏、带配音与字幕） | HyperFrames 工程 | [references/production.md](references/production.md)「视频」+ `scripts/init_video_project.py` |
 | 只调配色 / 字体 / 版式细节 | — | [references/design-tokens.md](references/design-tokens.md)、[references/typography.md](references/typography.md) |
 | 不确定内容该怎么排 | — | [references/content-mapping.md](references/content-mapping.md) |
 | 需要更强的视觉冲击 | — | [references/design-tokens.md](references/design-tokens.md)「大胆扩展」+ [references/motion.md](references/motion.md)「高冲击选项」 |
 | 版式骨架、安全区、场景原型 | — | [references/layouts.md](references/layouts.md) |
 | 动手前的方案推演、反模板化自检 | — | [references/aesthetic-direction.md](references/aesthetic-direction.md) |
-| 抖音 / 小红书封面、账号内容规划 | — | [references/account-patterns.md](references/account-patterns.md) + `assets/cover-template.html` |
+| 抖音 / 小红书封面、账号内容规划 | — | [references/account-patterns.md](references/account-patterns.md) + `assets/cover-template.html`（示例起点，可自由重排） |
 
 ## 设计语言骨架
 
 - **底色两种**：纸色 `#F1F3F5` 与深藏青 `#10304F`，成对交替出现制造节奏，同一支片子里不引入第三套底色。
-- **模块化卡片**：每个信息块是独立卡片（白卡或藏青卡），圆角 20–44px，投影克制，靠细线分隔而不是靠阴影堆叠。
-- **对齐精度**：所有元素落在同一套网格上（竖屏边距 64px，横屏 72px）；小标签用小字号 + 大字号间距 + 全大写英文。
+- **版式不预设模板**：页眉多高、主视觉多宽、有没有卡片、先放什么后放什么，都按当次内容重新判断——只保留平台硬约束与可读性底线，见 [references/layouts.md](references/layouts.md)。
+- **承载方式可选**：卡片（白卡 / 藏青卡，圆角 20–44px）只是语汇之一，也可以用通栏表、中轴对读、时间轴、裸排版加 hairline。
+- **对齐精度**：所有元素对齐同一条边（竖屏边距 56–64px，横屏 64–72px）；小标签用小字号 + 大字号间距 + 全大写英文。
 - **编辑部细节**：章节索引（菱形 / 方形编号）、hairline 分隔线、点阵底纹、全局进度条。
 - **数据优先**：能用条、格、计数表达的内容，不要写成一段话。
 - **配色要轮转**：同一批内容的封面按「亮黄满底 → 浅底表格 → 深底提问」轮转，相邻两条不同底色；主页第一屏看起来一样，就没有点击差异。
