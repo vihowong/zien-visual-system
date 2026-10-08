@@ -5,7 +5,9 @@
 <title>载恩视觉系统 · 海报模板</title>
 <style>
   /* ============================================================
-     载恩视觉系统 · 标准骨架（竖屏海报 1080 × 1920，2 倍输出 2160 × 3840）
+     载恩视觉系统 · 起手骨架（竖屏海报 1080 × 1920，2 倍输出 2160 × 3840）
+     它只是"内容密度中等"的那一档：动手前先按 references/layouts.md 第四节的版式原型菜单选构图，
+     装得下才用这八段；装不下就换原型，不要为了套骨架去改内容层级。
      八段结构，从上到下：
        ① 页眉   logo ＋ 公司名 ＋ 右侧主题标签（黄方块收尾）
        ② 主视觉 墨蓝卡：眉标 → 主标题两行 → 英文小标 → 副标题 → 三条数据
@@ -20,7 +22,8 @@
      替换点：搜索「替换」两个字。logo 文件命名为 logo-zaien.png 放在同目录。
      自检：node render_poster.js --html=poster.html --out=poster.png --measure
      内容超长时优先整块删掉（并排卡或数据阶梯），不要压缩主视觉卡片——
-      量尺寸输出里的 summary.compressedBlocks 必须为空数组。
+      量尺寸输出里的 summary.compressedBlocks 与 summary.hookIssues 必须都是空数组。
+      （data-hook 标在主标题上：钩子必须 ≤2 行、≤16 字，见 references/typography.md）
      三种底色形态（同一骨架，换一个 class 即可）：
        浅底＝默认；深底＝给 .poster 加 class="dark"；满黄＝给 .poster 加 class="alert"。
        形态由内容定（见 references/design-tokens.md 第六节），一次只用一种。
@@ -221,7 +224,7 @@
   <!-- 主视觉：替换眉标、主标题、副标题、三条数据 -->
   <section class="hero" data-block>
     <div class="eyebrow"><span class="dm"></span><span>眉标 · 一句话主题</span><span class="en">EYEBROW</span></div>
-    <h1><span class="ln">主标题第一行</span><span class="ln">主标题第二行</span></h1>
+    <h1 data-hook><span class="ln">主标题第一行</span><span class="ln">主标题第二行</span></h1>
     <div class="en2">ENGLISH SUBTITLE LINE</div>
     <div class="sub">副标题：把最重要的那句结论写在这里，<b>关键条件加粗</b>。</div>
     <div class="stats">

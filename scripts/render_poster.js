@@ -79,8 +79,30 @@ const measure = argv.includes("--measure");
         overflowY: +(el.scrollHeight - r.height).toFixed(1),
       };
     });
+    // 钩子审计：标了 [data-hook] 的大字块必须 ≤2 行、≤16 字（见 references/typography.md）
+    out.hooks = [...document.querySelectorAll("[data-hook]")].map((el) => {
+      const r = el.getBoundingClientRect();
+      const cs = getComputedStyle(el);
+      let lh = parseFloat(cs.lineHeight);
+      if (!isFinite(lh) || lh <= 0) lh = parseFloat(cs.fontSize) * 1.2;
+      const lines = Math.max(1, Math.round(r.height / lh));
+      const chars = (el.textContent || "").replace(/\s+/g, "").length;
+      return {
+        cls: (el.className || el.tagName).toString().slice(0, 40),
+        lines,
+        chars,
+        fontSize: cs.fontSize,
+        tooManyLines: lines > 2,
+        tooLong: chars > 16,
+      };
+    });
+
     out.summary = {
       compressedBlocks: out.blocks.filter((b) => b.compressed).map((b) => b.cls),
+      // 必须为空：钩子折成三行、或超过 16 字，都会在这里报出来
+      hookIssues: out.hooks
+        .filter((h) => h.tooManyLines || h.tooLong)
+        .map((h) => `${h.cls}(${h.lines}行/${h.chars}字)`),
       posterHeight: +pb.height.toFixed(1),
       contentHeight: +(
         [...document.querySelectorAll(".poster > *")].reduce((sum, el) => {

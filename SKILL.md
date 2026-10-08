@@ -1,6 +1,6 @@
 ---
 name: zien-visual-system
-description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配色、排版、模块化卡片与动效语言，产出跨境商务服务类的海报、社媒图与短视频（含配音字幕）。用于载恩品牌及同类企业服务/跨境商务/财税合规内容的视觉设计与视频制作，需要"正式但年轻、去 AI 感"的商务视觉时也适用。
+description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配色、版式钩子、模块化卡片与动效语言，产出跨境商务服务类的海报、社媒图与短视频（含配音字幕），并查版权与平台敏感词。用于载恩品牌及同类企业服务/跨境商务/财税合规内容的视觉设计与视频制作，需要"正式但年轻、去 AI 感"的商务视觉时也适用。
 ---
 
 # 载恩视觉系统 ZIEN Visual System
@@ -8,8 +8,9 @@ description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配
 一套已经落地的商务视觉语言：**墨蓝 `#0B1C36` + 品牌黄 `#FFD400` + 纸白 `#F8F8F8`**，
 编辑部式网格与模块化卡片，数据可视化驱动的信息表达，可选高冲击动效。
 色板不是设计出来的，是从账号 47 条作品封面实测推导的（见 [references/design-tokens.md](references/design-tokens.md)）。
+一次成品只用 **2–3 个颜色族**（见下方「2–3 色基调」）；**版式由内容定，模板只是起点，不是骨架**。
 
-## 五条底线
+## 六条底线
 
 1. **一屏一个重点。** 先定信息层级（谁最重要），再选版式和装饰。装饰永远服务信息。
 2. **数字必须来自素材。** 金额、期限、机构名一律取自用户提供的内容或公开来源；不发明数字，不夸大，不做承诺性表述。
@@ -18,29 +19,42 @@ description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配
    需要留资时改成站内动作（评论区互动、收藏提示）。这条对所有图文与视频成品生效。
 5. **logo 每个成品只出现一次。** 放在页眉或封面左上；其余位置（页脚、落版、水印）一律用文字品牌条
    「载恩国际商务 · ZIEN INTERNATIONAL BUSINESS」代替。
+6. **第一眼要有钩子。** 决定点不点开只有 0.5 秒：封面、每支片子的开场、每一屏纯文字画面，都要有一个占绝对主位的大字 /
+   大数字（≤ 16 字、两行以内），与说明文字的字号差 ≥ 2.5 倍，纯文字画面留白 ≥ 35%。
+   信息很全但没有钩子的封面，等于没有点击率。
 
 ## 路径选择
 
 | 需求 | 走哪条路 | 先读什么 |
 | --- | --- | --- |
-| 海报 / 长图 / 社媒静态图 | HTML → PNG | [references/production.md](references/production.md)「静态图」+ `assets/poster-template.html`（**标准骨架，默认照它排**） |
+| 公众号文章（撰写 / 排版 / 封面 / 配图） | 用另一个技能 | `$zien-wechat-article`；本技能只负责海报、社媒图与短视频 |
+| 海报 / 长图 / 社媒静态图 | HTML → PNG | [references/production.md](references/production.md)「静态图」+ `assets/poster-template.html`（起点模板，按版式原型重排，不是必须照排） |
 | 短视频（竖屏或横屏、带配音与字幕） | HyperFrames 工程 | [references/production.md](references/production.md)「视频」+ `scripts/init_video_project.py` |
 | 只调配色 / 字体 / 版式细节 | — | [references/design-tokens.md](references/design-tokens.md)、[references/typography.md](references/typography.md) |
 | 不确定内容该怎么排 | — | [references/content-mapping.md](references/content-mapping.md) |
 | 需要更强的视觉冲击 | — | [references/design-tokens.md](references/design-tokens.md)「大胆扩展」+ [references/motion.md](references/motion.md)「高冲击选项」 |
 | 版式骨架、安全区、场景原型 | — | [references/layouts.md](references/layouts.md) |
+| 纯文字画面怎么排才有点击力 | — | [references/typography.md](references/typography.md)「纯文字画面的冲击力」+ [references/layouts.md](references/layouts.md) 第四节「版式原型菜单」 |
 | 动手前的方案推演、反模板化自检 | — | [references/aesthetic-direction.md](references/aesthetic-direction.md) |
 | 抖音 / 小红书封面、账号内容规划 | — | [references/account-patterns.md](references/account-patterns.md) + `assets/cover-template.html`（示例起点，可自由重排） |
+| 网搜素材（照片 / 地图 / 图标 / 纹理）与版权 | — | [references/asset-sourcing.md](references/asset-sourcing.md)（含素材台账） |
+| 违规词 / 敏感词自查 | — | [references/compliance.md](references/compliance.md)（含平台差异与替换表） |
 
 ## 设计语言骨架
 
-- **标准骨架（八段，默认）**：① 页眉（logo ＋ 公司名 ＋ 右侧主题标签）② 墨蓝主视觉卡（眉标 → 主标题两行 →
+- **起手骨架（八段，一个起点，不是唯一答案）**：① 页眉（logo ＋ 公司名 ＋ 右侧主题标签）② 墨蓝主视觉卡（眉标 → 主标题两行 →
   英文小标 → 副标题 → 三条数据）③ 小节标题 ④ 通栏卡（编号方块 ＋ 标题 ＋ 一句说明 ＋ 标签）
   ⑤ 并排卡（左白卡＝支撑信息，右墨蓝卡＝核心结论）⑥ 小节标题 ⑦ 数据阶梯（条宽与数值成比例，峰值标红）
   ⑧ 黄底收尾带（站内动作）＋ 墨蓝页脚（服务线 · 公司名 · 文字品牌条 · 免责）。
-  直接复制 `assets/poster-template.html`，替换文案与数据即可；示意渲染色稿见 `assets/poster-template-preview.png`。
-- **什么时候才换骨架**：内容确实是纯流程、纯对照、纯长清单，八段结构装不下时——换之前先读
-  [references/layouts.md](references/layouts.md) 的判断表，换完仍要满足下面所有底线。骨架可换，底线不换。
+  源文件 `assets/poster-template.html`，示意渲染色稿见 `assets/poster-template-preview.png`。
+  它是"内容密度中等"的那一档；**动手前先按 [references/layouts.md](references/layouts.md) 第四节的九种版式原型选一个构图**
+  （写 2–3 个候选，选最省力看懂的那个），再决定这次用不用八段。
+- **版式要轮换**：一个成品只用一个版式原型；同一批内容相邻两条不重复原型、不重复底色。
+  相邻封面同构、同色，主页第一屏看起来就是同一张图，点击率会直接掉。
+- **2–3 色基调**：一次成品只用 2–3 个颜色族，从 [references/design-tokens.md](references/design-tokens.md) 第七节的
+  S1–S5 里选一套（同一色族的不同明度阶不算多一种色）。黄与信号蓝不同时当强调色。
+- **什么时候换骨架**：内容确实是纯流程、纯对照、纯长清单、纯结论或纯问句，八段装不下时——换之前先读
+  [references/layouts.md](references/layouts.md) 的判断表与原型菜单，换完仍要满足下面所有底线。骨架可换，底线不换。
 - **底色三种形态**：纸白 `#F8F8F8` 浅底 / 墨蓝 `#0B1C36` 深底 / 品牌黄满底——一次只用一种，靠"深色页与浅色页交替"出节奏。
 - **承载方式**：以卡片为主（白卡 / 墨蓝卡，圆角 20–44px）；骨架之外需要变化时，可用通栏表、中轴对读、时间轴、裸排版加 hairline。
 - **同一骨架三种底色**：浅底＝`<div class="poster">`、深底＝`.poster.dark`、满黄＝`.poster.alert`；换 class 即换形态，深底会自动换反白 logo、满黄会自动把收尾带转墨蓝。渲染色稿见 `assets/poster-template-preview*.png / .jpg`。
@@ -55,13 +69,19 @@ description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配
 
 拿到素材先做一次语境提取，再动手排版：内容属于哪一类（时间提醒 / 费用递增 / 方案对比 / 流程步骤 / 覆盖范围 / 材料清单 / 风险提示 / 转化引导），就选对应的场景原型、强调色与动效。映射表与判断顺序见 [references/content-mapping.md](references/content-mapping.md)。
 
-正式动手前，按 [references/aesthetic-direction.md](references/aesthetic-direction.md) 走一遍「两遍法」：先写 4–6 个色的 token 计划、字体角色、版式草图和唯一记忆点，复核一遍"这套方案换个客户还成立吗"，再写代码。定稿前跑那一页的自检清单。
+正式动手前，按 [references/aesthetic-direction.md](references/aesthetic-direction.md) 走一遍「两遍法」：先选一套 2–3 色基调、写清字体角色、
+版式草图和唯一记忆点（钩子字），复核一遍"这套方案换个客户还成立吗"，再写代码。
+要用外部照片 / 地图 / 图标时，先在 [references/asset-sourcing.md](references/asset-sourcing.md) 里确认来源可商用、记下素材台账。
+定稿前跑那一页的自检清单。
 
 ## 交付前必须过
 
 - 静态图：检查溢出与文字对比度，正文对比度达 WCAG AA（4.5:1，24px 以上大字 3:1）。
-- 封面：确认画布是 3:4；同一批内容里相邻封面底色不重复。
-- 视频：`npx hyperframes check` 必须 0 error / 0 warning，字幕对比度全过，再抽帧肉眼确认。
-- 文案合规：不用极限词与承诺性表述，不写具体税率结论，涉及规定的表述统一写「以最新规定为准」。
+- 排版强度（尤其纯文字画面）：钩子 ≤ 16 字、两行以内、与说明文字字号差 ≥ 2.5 倍，纯文字画面留白 ≥ 35%，没有孤字行，一屏只有一个记忆点。
+- 版式轮换：同一批内容相邻成品换原型、换底色；封面确认是 3:4（1080×1440），相邻封面底色不重复。
+- 视频：`npx hyperframes check` 必须 0 error / 0 warning，字幕对比度全过，再抽帧肉眼确认（重点看开场帧的钩子）。
+- 外部素材：每张都有来源 / 作者 / 许可台账，无第三方机构 logo、无水印，照片做过统一处理（墨蓝叠色 / 去饱和 / scrim 压字）。
+- 文案与敏感词：画面文字、字幕、封面标题、简介、标签、配音台本按 [references/compliance.md](references/compliance.md) 全过一遍；
+  不用极限词与承诺性表述，不写具体税率结论，涉及规定的表述统一写「以最新规定为准」，不放站外联系方式。
 
-具体命令与门槛见 [references/production.md](references/production.md)。
+具体命令、门槛与自查步骤见 [references/production.md](references/production.md)。

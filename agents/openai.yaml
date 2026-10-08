@@ -1,5 +1,5 @@
 interface:
   display_name: "载恩商务视觉系统"
-  short_description: "载恩品牌海报与短视频的配色、版式、动效规范"
+  short_description: "载恩商务海报与短视频：配色、版式钩子、素材与合规规范"
   brand_color: "#0B1C36"
   default_prompt: "Use $zien-visual-system to design this business-service poster or short video."

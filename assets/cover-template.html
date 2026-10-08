@@ -8,11 +8,16 @@
      载恩视觉系统 · 抖音封面模板 1080 × 1440（3:4，抖音推荐比例）
      默认演示「速查表型」——账号里播放最高的一类内容。
 
-     四种封面原型的切换方式（详见 references/account-patterns.md）：
-       A 速查表型：本文件默认结构（眉标 + 大标题 + 表格 + 品牌条）
-       B 概念卡型：把 .rows 换成 .concept（巨型术语 + 一句解释 + 点阵图示）
-       C 亮黄提醒：给 .cover 加 class="cover alert"，主体换成两行超大字
-       D 品牌落版：给 .cover 加 class="cover brand"，主体换成 logo + 主张 + 服务线
+     五种封面原型，改 <div class="cover"> 这一行即可切换（其余主体自动隐藏）：
+       A 速查表型：默认结构（眉标 + 大标题 + 表格 + 品牌条）—— class="cover"
+       B 概念卡型：巨型术语 + 一句解释                    —— class="cover conceptcard"
+       C 亮黄提醒：满黄底 + 两行超大字                     —— class="cover alert"
+       D 品牌落版：深底 + logo + 主张 + 服务线             —— class="cover brand"
+       E 纯文字钩子：一屏只有文字的封面（钩子字 + 一句说明）—— class="cover hook"
+                    深底问句版（黄问句 + 白注解）           —— class="cover darkhook"
+     没有钩子的封面等于没有点击率：钩子 ≤16 字、两行以内、与说明文字字号差 ≥2.5 倍、
+     纯文字画面留白 ≥35%（见 references/typography.md「纯文字画面的冲击力」）。
+     A/B 两型的结构语汇见 references/account-patterns.md，原型菜单见 references/layouts.md 第四节。
 
      logo：把品牌 logo 命名为 logo-zaien.png 放在同目录。
      自检：node render_poster.js --html=cover.html --out=cover.png --w=1080 --h=1440 --measure
@@ -111,6 +116,48 @@
   .brandbody .claim{margin-top:44px;font-size:96px;line-height:1.2;font-weight:700;letter-spacing:3px;color:#fff;}
   .brandbody .lines{margin-top:40px;display:flex;flex-direction:column;gap:16px;}
   .brandbody .lines div{font-size:30px;font-weight:700;letter-spacing:1.4px;color:rgba(255,255,255,.86);}
+
+  /* ---------- E 纯文字钩子（画面里只有字时用这一型） ---------- */
+  .hookbody{display:none;position:relative;z-index:3;flex:1 1 auto;flex-direction:column;justify-content:center;}
+  .hookbody .kick{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;
+    letter-spacing:5px;color:var(--ink-soft);}
+  .hookbody .kick .dm{width:14px;height:14px;background:var(--yellow);transform:rotate(45deg);}
+  .hookbody h2{margin-top:36px;font-size:146px;line-height:1.06;font-weight:700;letter-spacing:3px;color:var(--navy);}
+  .hookbody h2 em{font-style:normal;font-family:var(--num);}
+  .hookbody h2 .mark{position:relative;display:inline-block;z-index:0;}
+  .hookbody h2 .mark::after{content:"";position:absolute;left:-6px;right:-6px;bottom:10px;height:28px;
+    background:var(--yellow);border-radius:8px;z-index:-1;}
+  .hookbody .note{margin-top:46px;max-width:780px;font-size:32px;line-height:1.5;color:var(--ink-soft);}
+  .hookbody .hint{margin-top:30px;font-size:24px;font-weight:700;letter-spacing:2.4px;color:var(--navy);}
+
+  /* 深底问句版：黄问句 + 白注解（黄底上不能用白字，深底上可以用黄字） */
+  .cover.darkhook{background:var(--navy);}
+  .cover.darkhook .dots{background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,rgba(255,255,255,0) 1.5px);}
+  .cover.darkhook .head img{filter:brightness(0) invert(1);}
+  .cover.darkhook .head .nm b,.cover.darkhook .head .topic b{color:#fff;}
+  .cover.darkhook .head .nm span{color:rgba(255,255,255,.62);}
+  .cover.darkhook .head .div{background:var(--hair-w);}
+  .cover.darkhook .hookbody .kick{color:rgba(255,255,255,.64);}
+  .cover.darkhook .hookbody h2{color:var(--yellow);}
+  /* 深底上黄字本身就是强调，不要再叠黄色记号块，否则是一道脏印 */
+  .cover.darkhook .hookbody h2 .mark::after{display:none;}
+  .cover.darkhook .hookbody .note{color:rgba(255,255,255,.8);}
+  .cover.darkhook .hookbody .hint{color:var(--yellow);}
+  .cover.darkhook .bar{border-top-color:var(--hair-w);}
+  .cover.darkhook .bar .l,.cover.darkhook .bar .r{color:#fff;}
+
+  /* ---------- 原型切换：改根元素 class，主体自动互斥 ---------- */
+  /* C/D/E 三型自带标题区，隐藏默认的 .title，避免一屏出现两个"最大字" */
+  .cover.alert .title,.cover.brand .title,.cover.hook .title,.cover.darkhook .title{display:none;}
+  /* B 型自带一张概念卡，隐藏速查表外框，避免留下一张空白卡 */
+  .cover.conceptcard .card{display:none;}
+  .cover.conceptcard .concept{display:flex;}
+  .cover.alert .card{display:none;}
+  .cover.alert .alertbody{display:flex;}
+  .cover.brand .card{display:none;}
+  .cover.brand .brandbody{display:flex;}
+  .cover.hook .card,.cover.darkhook .card{display:none;}
+  .cover.hook .hookbody,.cover.darkhook .hookbody{display:flex;}
 </style>
 </head>
 <body>
@@ -150,21 +197,19 @@
     </div>
   </section>
 
-  <!-- B 概念卡型主体（默认隐藏）
+  <!-- B 概念卡型主体（给 .cover 加 class="conceptcard" 后启用） -->
   <section class="concept">
     <div class="big">AC<em>H</em></div>
     <div class="ds">美国自动清算系统，批量、低成本、1–3 个工作日到账，适合企业与平台之间的付款。</div>
   </section>
-  -->
 
-  <!-- C 亮黄提醒主体（默认隐藏，给 .cover 加 class="alert" 后启用）
+  <!-- C 亮黄提醒主体（给 .cover 加 class="alert" 后启用） -->
   <section class="alertbody">
     <div class="big">42 天<em>免罚</em></div>
     <div class="note">香港公司周年申报，超过 42 天开始罚款，最高 HK$3,480。</div>
   </section>
-  -->
 
-  <!-- D 品牌落版主体（默认隐藏，给 .cover 加 class="brand" 后启用）
+  <!-- D 品牌落版主体（给 .cover 加 class="brand" 后启用） -->
   <section class="brandbody">
     <img src="logo-zaien-reverse.png" alt="ZIEN">
     <div class="claim">香港公司与<br>跨境架构</div>
@@ -174,7 +219,15 @@
       <div>03 年审 · 审计 · 报税</div>
     </div>
   </section>
-  -->
+
+  <!-- E 纯文字钩子主体（给 .cover 加 class="hook" 启用；深底问句版改 class="darkhook"） -->
+  <section class="hookbody">
+    <div class="kick"><span class="dm"></span><span>建议截图保存</span></div>
+    <!-- data-hook 供 render_poster.js 审计：钩子必须 ≤2 行、≤16 字，超了会在 summary.hookIssues 里报出来 -->
+    <h2 data-hook>超过 <span class="mark">42 天</span><br>年审开始罚款</h2>
+    <div class="note">罚款按官方费率逐级增加，越晚处理越高。先把自己的到期日查清楚。</div>
+    <div class="hint">评论区说说你的年审月份</div>
+  </section>
 
   <!-- 底部品牌条：固定出现，长期积累识别 -->
   <footer class="bar">
