@@ -170,7 +170,6 @@ CHAPTERS = [
         ],
         phone=PHONE,
         channels="电话 / 微信 / WhatsApp / Telegram  同号",
-        brand="载恩国际商务（深圳）有限公司",
         foot="本视频内容仅供参考，具体服务以实际洽谈为准",
         lines=[
             dict(say="整个流程就三步：需求评估、注册落地、开户交付。",
@@ -179,7 +178,8 @@ CHAPTERS = [
             dict(say="电话、微信、WhatsApp、Telegram 都是同一个号码。",
                  caps=["电话 / 微信 / WhatsApp / Telegram", "都是同一个号码"]),
             dict(say="加八六，一七三，二四零三，六六七一。", caps=[PHONE]),
-            dict(say="载恩国际商务，美国商务服务。", caps=["载恩国际商务", "美国商务服务"]),
+            dict(say="想办理美国公司注册和开户，评论区说说你的情况。",
+                 caps=["评论区说说你的情况"]),
         ],
     ),
 ]

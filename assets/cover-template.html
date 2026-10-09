@@ -9,12 +9,14 @@
      默认演示「速查表型」——账号里播放最高的一类内容。
 
      五种封面原型，改 <div class="cover"> 这一行即可切换（其余主体自动隐藏）：
-       A 速查表型：默认结构（眉标 + 大标题 + 表格 + 品牌条）—— class="cover"
+       A 速查表型：默认结构（眉标 + 大标题 + 表格 + 底部说明条）—— class="cover"
        B 概念卡型：巨型术语 + 一句解释                    —— class="cover conceptcard"
        C 亮黄提醒：满黄底 + 两行超大字                     —— class="cover alert"
        D 品牌落版：深底 + logo + 主张 + 服务线             —— class="cover brand"
        E 纯文字钩子：一屏只有文字的封面（钩子字 + 一句说明）—— class="cover hook"
                     深底问句版（黄问句 + 白注解）           —— class="cover darkhook"
+     品牌线索只有左上角那一枚完整 logo；封面任何位置都不写公司名（「载恩」「载恩国际商务」
+     「ZIEN INTERNATIONAL BUSINESS」和"文字品牌条"都不用）。
      没有钩子的封面等于没有点击率：钩子 ≤16 字、两行以内、与说明文字字号差 ≥2.5 倍、
      纯文字画面留白 ≥35%（见 references/typography.md「纯文字画面的冲击力」）。
      A/B 两型的结构语汇见 references/account-patterns.md，原型菜单见 references/layouts.md 第四节。
@@ -45,16 +47,9 @@
   .cover.brand{background:linear-gradient(165deg,#12395c 0%,var(--navy) 55%,var(--navy-deep) 100%);}
   .cover.brand .dots{background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,rgba(0,0,0,0) 1.5px);}
 
-  /* ---------- 页眉：logo + 主题 ---------- */
+  /* ---------- 页眉：完整 logo + 主题（不写公司名） ---------- */
   .head{position:relative;z-index:3;flex:0 0 84px;display:flex;align-items:center;gap:18px;}
   .head img{height:44px;width:auto;}
-  .head .div{width:1px;height:38px;background:var(--hair);}
-  .cover.brand .head .div{background:var(--hair-w);}
-  .head .nm b{display:block;font-size:24px;font-weight:700;letter-spacing:2.6px;color:var(--navy);}
-  .cover.brand .head .nm b{color:#fff;}
-  .head .nm span{display:block;margin-top:5px;font-family:var(--num);font-size:13px;font-weight:600;
-    letter-spacing:2px;color:var(--ink-soft);}
-  .cover.brand .head .nm span{color:rgba(255,255,255,.62);}
   .head .topic{margin-left:auto;display:flex;align-items:center;gap:12px;}
   .head .topic b{font-size:21px;font-weight:700;letter-spacing:2.6px;color:var(--navy);}
   .cover.brand .head .topic b{color:var(--yellow);}
@@ -92,7 +87,7 @@
   .concept .big em{font-style:normal;color:var(--yellow);}
   .concept .ds{margin-top:26px;font-size:32px;line-height:1.55;color:var(--ink-soft);}
 
-  /* ---------- 底部品牌条 ---------- */
+  /* ---------- 底部说明条（不写公司名：品牌线索只有左上角那枚 logo） ---------- */
   .bar{position:relative;z-index:3;flex:0 0 auto;margin-top:22px;display:flex;align-items:center;
     justify-content:space-between;gap:20px;border-top:1px solid var(--hair);padding-top:18px;}
   .cover.brand .bar{border-top-color:var(--hair-w);}
@@ -149,6 +144,8 @@
   /* ---------- 原型切换：改根元素 class，主体自动互斥 ---------- */
   /* C/D/E 三型自带标题区，隐藏默认的 .title，避免一屏出现两个"最大字" */
   .cover.alert .title,.cover.brand .title,.cover.hook .title,.cover.darkhook .title{display:none;}
+  /* D 品牌落版把 logo 移到中央，页眉不再重复出现 logo（一枚 logo 只出现一次） */
+  .cover.brand .head img{display:none;}
   /* B 型自带一张概念卡，隐藏速查表外框，避免留下一张空白卡 */
   .cover.conceptcard .card{display:none;}
   .cover.conceptcard .concept{display:flex;}
@@ -166,12 +163,8 @@
 
   <!-- 页眉 -->
   <header class="head">
-    <img src="logo-zaien.png" alt="载恩国际商务 ZIEN">
-    <span class="div"></span>
-    <div class="nm">
-      <b>载恩国际商务</b>
-      <span>HONG KONG · U.S. BUSINESS SERVICES</span>
-    </div>
+    <!-- 品牌线索只有这一枚完整 logo，固定左上角；封面不写公司名 -->
+    <img src="logo-zaien.png" alt="品牌 logo">
     <div class="topic"><b>香港银行速查</b><i></i></div>
   </header>
 
@@ -211,7 +204,7 @@
 
   <!-- D 品牌落版主体（给 .cover 加 class="brand" 后启用） -->
   <section class="brandbody">
-    <img src="logo-zaien-reverse.png" alt="ZIEN">
+    <img src="logo-zaien-reverse.png" alt="品牌 logo">
     <div class="claim">香港公司与<br>跨境架构</div>
     <div class="lines">
       <div>01 香港公司注册</div>
@@ -229,9 +222,9 @@
     <div class="hint">评论区说说你的年审月份</div>
   </section>
 
-  <!-- 底部品牌条：固定出现，长期积累识别 -->
+  <!-- 底部说明条：固定出现，只写服务线与场景，不写公司名 -->
   <footer class="bar">
-    <span class="l">载恩国际商务（深圳）有限公司</span>
+    <span class="l">香港公司 · 银行开户 · 跨境收款</span>
     <span class="r"><i></i>跨境商务服务</span>
   </footer>
 </div>

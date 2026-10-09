@@ -16,8 +16,11 @@
 - `assets/poster-template.html`：1080×1920 渲染后 `compressedBlocks` / `hookIssues` 为空、无溢出。
 - `assets/cover-template.html`：1080×1440 下五种原型的六个 class（`cover` / `cover conceptcard` / `cover alert` / `cover brand` / `cover hook` / `cover darkhook`）分别渲染，溢出均为 0，`hookIssues` 为空。
 - `assets/video-template` 生成的工程可以直接跑通 `build_voice.py → build_scenes.py → hyperframes check`（0 error / 0 warning，对比度 81/81）。
+- 2026-10-09 移除公司名文字后复检：竖屏 / 横屏两套 composition 均重新生成成功；用一份合成 schedule + 静音音轨跑
+  `hyperframes check`，Lint / Runtime / Motion 0 error 0 warning、Layout 0 error 0 warning（仅字幕交叠的 info）、
+  Contrast 83/83 全过；抽帧确认顶部只剩一枚完整 logo，画面内无公司名。
 
-改动模板或 `scripts/render_poster.js` 后请重跑这三条自检。
+改动模板、`scripts/render_poster.js` 或视频生成器后请重跑这几条自检。
 
 ## 静态图（海报 / 社媒图）
 
@@ -92,6 +95,7 @@ npx hyperframes render --quality looks --fps 30 --output renders/final.mp4
 | 版式轮换 | 同一批内容相邻成品不用同一个版式原型、不用同一种底色；封面一律 3:4 |
 | 外部素材 | 每张素材都有台账（来源 URL / 作者 / 许可 / 是否署名）；无第三方 logo、无水印；照片做过墨蓝叠色 / 去饱和统一处理（[asset-sourcing.md](asset-sourcing.md)） |
 | 文案与敏感词 | 画面文字、字幕、封面标题、简介、标签、配音台本全部过一遍 [compliance.md](compliance.md)；命中项已替换；发布平台差异项单独确认 |
+| 品牌线索 | 整个成品只有**固定位置的一枚完整 logo**（海报 / 长图＝页眉左端，封面＝左上角，视频＝顶部栏或右下角角标，同一批 / 全片同一位）；画面与视频内不出现任何公司名称文字（页脚、落版、水印、字幕、图注、片尾都不写）；logo 不裁剪、不缩小到看不清 |
 
 ## 常见坑
 

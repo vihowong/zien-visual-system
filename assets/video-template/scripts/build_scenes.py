@@ -11,11 +11,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import content as content_data  # noqa: E402
 
 CHAPTERS = content_data.CHAPTERS
-# 品牌联系方式与页脚服务线统一在 content.py 里维护，避免不同项目串号
+# 服务线与联系方式统一在 content.py 里维护，避免不同项目串号
+# 品牌线索只有顶部那一枚完整 logo：画面里不出现公司名称文字（见 references/layouts.md 第六节）
 PHONE = getattr(content_data, "PHONE", "")
 RAIL = getattr(content_data, "RAIL", "公司注册 · 年度维护 · 做账审计 · 跨境架构")
-BRAND_NAME = getattr(content_data, "BRAND_NAME", "载恩国际商务")
-BRAND_EN = getattr(content_data, "BRAND_EN", "CROSS-BORDER BUSINESS SERVICES")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COMP_V = os.path.join(ROOT, "compositions")
@@ -87,19 +86,11 @@ BASE = """
         background:radial-gradient(closest-side,rgba(255,212,0,.16),rgba(255,212,0,0));}
     .sc .wrap{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px;}
 
-    /* 顶部品牌行 */
+    /* 顶部品牌行：只有完整 logo，不写公司名 */
     .sc .hdr{flex:0 0 auto;height:84px;display:flex;align-items:center;gap:18px;}
     .sc .mk{width:329px;height:44px;flex:0 0 auto;
         background:url(assets/logo-zaien.png) left center/contain no-repeat;}
     .sc.dark .mk{background-image:url(assets/logo-zaien-reverse.png);}
-    .sc .div{width:1px;height:40px;background:var(--hair);}
-    .sc.dark .div{background:var(--hair-w);}
-    .sc .nm b{display:block;font-size:26px;font-weight:700;letter-spacing:3px;color:var(--navy);}
-    .sc .nm span{display:block;margin-top:6px;font-family:var(--num);font-size:15px;font-weight:600;
-        letter-spacing:2.4px;color:var(--ink-soft);}
-    .sc.dark .nm b{color:#fff;}
-    .sc.dark .nm span{color:rgba(255,255,255,.64);}
-    .sc.gold .nm span{color:#3E4C59;}
     .sc .chap{margin-left:auto;display:flex;align-items:center;gap:12px;border:1px solid var(--hair);
         border-radius:999px;padding:11px 22px;background:rgba(255,255,255,.7);}
     .sc .chap i{width:10px;height:10px;border-radius:50%;background:var(--yellow);}
@@ -527,13 +518,9 @@ def scene_cta(s):
           <div class="cph-n" data-beat="3">%s</div>
           <div class="cph-c" data-beat="2">%s</div>
         </div>
-        <div class="cbrand" data-beat="4">
-          <span class="mk2"></span>
-          <span class="cb-n">%s</span>
-        </div>
       </div>
 """ % (esc(ch["kicker"]), esc(ch["en"]), esc(ch["title"][0]), steps,
-       esc(ch["phone"]), esc(ch["channels"]), esc(ch["brand"]))
+       esc(ch["phone"]), esc(ch["channels"]))
     css = """
     .t-cta .csteps{margin-top:36px;display:flex;flex-direction:column;gap:18px;}
     .t-cta .stp{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.55);border-radius:26px;
@@ -547,11 +534,6 @@ def scene_cta(s):
     .t-cta .cph-n{margin-top:16px;font-family:var(--num);font-size:78px;font-weight:700;line-height:1.05;color:#fff;
       letter-spacing:.5px;font-variant-numeric:tabular-nums;}
     .t-cta .cph-c{margin-top:16px;font-size:24px;color:rgba(255,255,255,.72);letter-spacing:.6px;}
-    .t-cta .cbrand{margin-top:38px;padding-top:26px;display:flex;align-items:center;gap:22px;
-      border-top:1px solid rgba(11,28,54,.2);}
-    .t-cta .mk2{width:330px;height:44px;flex:0 0 auto;
-      background:url(assets/logo-zaien.png) left center/contain no-repeat;}
-    .t-cta .cb-n{font-size:26px;font-weight:700;letter-spacing:2px;color:var(--navy);}
     @media (min-aspect-ratio: 1/1){
       .t-cta .body{display:grid;grid-template-columns:1.1fr 1fr;gap:18px 56px;align-content:start;}
       .t-cta .tag{grid-column:1;grid-row:1;}
@@ -563,7 +545,6 @@ def scene_cta(s):
       .t-cta .stp p{font-size:23px;}
       .t-cta .cphone{grid-column:2;grid-row:1 / span 3;margin-top:0;align-self:start;padding:30px 34px;}
       .t-cta .cph-n{font-size:62px;}
-      .t-cta .cbrand{grid-column:1 / span 2;grid-row:4;margin-top:20px;padding-top:22px;}
     }
 """
     return body, css, ""
@@ -631,8 +612,6 @@ def build_scene(s, W, H):
           <div class="wrap">
             <div class="hdr">
               <span class="mk"></span>
-              <span class="div"></span>
-              <span class="nm"><b>%(brand_name)s</b><span>%(brand_en)s</span></span>
               <span class="chap"><i></i><b>%(no)s / %(tno)s</b></span>
             </div>
             %(body)s
@@ -653,7 +632,6 @@ def build_scene(s, W, H):
     return markup % dict(fonts=FONT_FACE, tokens=TOKENS, base=BASE, css=css, id=ch["id"], cls=cls,
                          W=W, H=H,
                          no=ch["no"], tno="%02d" % len(CHAPTERS), body=body,
-                         brand_name=esc(BRAND_NAME), brand_en=esc(BRAND_EN),
                          rail=esc(ch.get("rail", RAIL)),
                          phone=esc(ch.get("phone", PHONE)), js=js)
 

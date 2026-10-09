@@ -9,16 +9,17 @@
      它只是"内容密度中等"的那一档：动手前先按 references/layouts.md 第四节的版式原型菜单选构图，
      装得下才用这八段；装不下就换原型，不要为了套骨架去改内容层级。
      八段结构，从上到下：
-       ① 页眉   logo ＋ 公司名 ＋ 右侧主题标签（黄方块收尾）
+       ① 页眉   完整 logo ＋ 右侧主题标签（黄方块收尾）；不写公司名
        ② 主视觉 墨蓝卡：眉标 → 主标题两行 → 英文小标 → 副标题 → 三条数据
        ③ 小节标题（菱形标记 ＋ 中文 ＋ 英文小标 ＋ hairline ＋ 右侧备注）
        ④ 通栏卡（编号方块 ＋ 标题 ＋ 一句说明 ＋ 右侧标签）
        ⑤ 并排卡（左侧白卡＝支撑信息，右侧墨蓝卡＝核心结论；同一行只放一张深底卡）
        ⑥ 小节标题 ＋ ⑦ 数据阶梯（条宽与数值成比例，峰值标红）
-       ⑧ 收尾：黄底小结带（站内动作）＋ 墨蓝页脚（服务线 · 公司名 · 免责）
+       ⑧ 收尾：黄底小结带（站内动作）＋ 墨蓝页脚（服务线 · 免责）
      两条硬规则：
        · 全图不放任何联系方式（电话 / 微信 / 二维码 / 账号），收尾只写站内动作
-       · logo 全图只出现一次（页眉），页脚用文字品牌条代替
+       · logo 全图只在固定位置上出现一次（页眉左端）；全图不出现任何公司名称文字
+         （「载恩」「载恩国际商务」「ZIEN INTERNATIONAL BUSINESS」和"文字品牌条"都算）
      替换点：搜索「替换」两个字。logo 文件命名为 logo-zaien.png 放在同目录。
      自检：node render_poster.js --html=poster.html --out=poster.png --measure
      内容超长时优先整块删掉（并排卡或数据阶梯），不要压缩主视觉卡片——
@@ -49,15 +50,11 @@
   .grain{position:absolute;inset:0;z-index:60;pointer-events:none;opacity:.04;mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='g' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='200' height='200' filter='url(%23g)'/></svg>");}
 
-  /* ---------- 页眉 替换：logo / 公司名 / 主题 ---------- */
+  /* ---------- 页眉 替换：logo / 主题（不写公司名） ---------- */
   .header{position:relative;z-index:5;flex:0 0 108px;display:flex;align-items:center;gap:22px;
     padding:0 var(--pad);border-bottom:1px solid var(--hair);}
   .header .logo{height:48px;width:auto;display:block;}
   .header .logo.dark-only{display:none;}
-  .header .div{width:1px;height:46px;background:var(--hair);}
-  .header .nm b{display:block;font-size:26px;font-weight:700;letter-spacing:3px;color:var(--navy);}
-  .header .nm span{display:block;margin-top:6px;font-family:var(--num);font-size:14px;font-weight:600;
-    letter-spacing:2.4px;color:var(--ink-soft);}
   .header .topic{margin-left:auto;display:flex;align-items:center;gap:12px;}
   .header .topic span{font-size:22px;font-weight:700;letter-spacing:3px;color:var(--navy);}
   .header .topic i{width:14px;height:14px;background:var(--yellow);}
@@ -141,8 +138,8 @@
   .cta .rgt .keep{display:inline-block;margin-top:12px;background:var(--navy);color:#fff;font-size:22px;
     font-weight:700;letter-spacing:2.6px;border-radius:999px;padding:14px 26px;}
 
-  /* ---------- 页脚：服务线 ＋ 公司名 ＋ 免责（不放联系方式，不重复 logo） ---------- */
-  .footer{margin-top:auto;background:var(--navy-deep);color:#fff;padding:28px var(--pad) 26px;
+  /* ---------- 页脚：服务线 ＋ 免责（不放联系方式、不写公司名、不重复 logo） ---------- */
+  .footer{margin-top:auto;background:var(--navy-deep);color:#fff;padding:40px var(--pad) 38px;
     display:flex;flex-direction:column;}
   .footer .rail{width:96px;height:4px;background:var(--yellow);}
   .footer .top{margin-top:22px;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;}
@@ -150,12 +147,8 @@
   .footer .lines{margin-top:14px;font-size:24px;font-weight:600;letter-spacing:1.4px;
     color:rgba(255,255,255,.88);}
   .footer .rt{text-align:right;}
-  .footer .rt .cn{font-size:22px;font-weight:600;letter-spacing:1.8px;color:rgba(255,255,255,.84);}
-  .footer .rt .en{margin-top:10px;font-family:var(--num);font-size:13px;font-weight:600;letter-spacing:2px;
-    color:rgba(255,255,255,.64);}
-  .footer .bar{margin-top:16px;border-top:1px solid var(--hair-w);padding-top:12px;display:flex;
-    justify-content:space-between;font-size:19px;letter-spacing:1.2px;color:rgba(255,255,255,.72);}
-  .footer .bar .mut{font-size:18px;color:rgba(255,255,255,.6);text-align:right;}
+  .footer .tx{margin-top:14px;font-size:19px;line-height:1.6;letter-spacing:1.2px;
+    color:rgba(255,255,255,.72);}
 
   /* ============================================================
      底色形态切换：同一骨架换一个 class
@@ -168,9 +161,7 @@
   .poster.dark .header .logo.dark-only{display:block;height:48px;}
   .poster.dark .dots{background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,rgba(255,255,255,0) 1.5px);}
   .poster.dark .header{border-bottom-color:var(--hair-w);}
-  .poster.dark .header .nm b,.poster.dark .header .topic span{color:#fff;}
-  .poster.dark .header .nm span{color:rgba(255,255,255,.64);}
-  .poster.dark .header .div{background:var(--hair-w);}
+  .poster.dark .header .topic span{color:#fff;}
   .poster.dark .sec .cn{color:#fff;}
   .poster.dark .sec .en,.poster.dark .sec .meta{color:rgba(255,255,255,.64);}
   .poster.dark .sec .ln{background:var(--hair-w);}
@@ -208,16 +199,11 @@
   <div class="dots"></div>
   <div class="grain"></div>
 
-  <!-- 页眉：替换 logo、公司名、主题 -->
+  <!-- 页眉：替换 logo 与主题。这里不写公司名——品牌线索只有这一枚完整 logo -->
   <header class="header" data-block>
     <!-- 浅底用深色 logo，深底用反白 logo；两者切换由 .poster.dark 自动处理 -->
     <img class="logo light-only" src="logo-zaien.png" alt="品牌 logo">
     <img class="logo dark-only" src="logo-zaien-reverse.png" alt="品牌 logo">
-    <span class="div"></span>
-    <div class="nm">
-      <b>载恩国际商务</b>
-      <span>CROSS-BORDER BUSINESS SERVICES</span>
-    </div>
     <div class="topic"><span>主题标签</span><i></i></div>
   </header>
 
@@ -287,7 +273,7 @@
     </div>
   </section>
 
-  <!-- 页脚：替换服务线与公司名；不放联系方式，不重复 logo -->
+  <!-- 页脚：替换服务线与免责说明；不放联系方式、不写公司名、不重复 logo -->
   <footer class="footer" data-block>
     <span class="rail"></span>
     <div class="top">
@@ -296,13 +282,9 @@
         <div class="lines">服务线一 · 服务线二 · 服务线三 · 服务线四</div>
       </div>
       <div class="rt">
-        <div class="cn">载恩国际商务（深圳）有限公司</div>
-        <div class="en">ZIEN INTERNATIONAL BUSINESS</div>
+        <div class="lb">说明 · NOTE</div>
+        <div class="tx">本海报内容仅供参考<br>具体方案以实际洽谈为准</div>
       </div>
-    </div>
-    <div class="bar">
-      <span>载恩国际商务 · ZIEN INTERNATIONAL BUSINESS</span>
-      <span class="mut">本海报内容仅供参考<br>具体方案以实际洽谈为准</span>
     </div>
   </footer>
 </div>
