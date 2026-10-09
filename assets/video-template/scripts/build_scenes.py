@@ -86,11 +86,9 @@ BASE = """
         background:radial-gradient(closest-side,rgba(255,212,0,.16),rgba(255,212,0,0));}
     .sc .wrap{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px;}
 
-    /* 顶部品牌行：只有完整 logo，不写公司名 */
+    /* 顶部行：只放章节药丸。完整 logo 由根层 #brandbar 常驻，
+       压在转场遮罩之上，保证每一帧都在（含转场那一帧） */
     .sc .hdr{flex:0 0 auto;height:84px;display:flex;align-items:center;gap:18px;}
-    .sc .mk{width:329px;height:44px;flex:0 0 auto;
-        background:url(assets/logo-zaien.png) left center/contain no-repeat;}
-    .sc.dark .mk{background-image:url(assets/logo-zaien-reverse.png);}
     .sc .chap{margin-left:auto;display:flex;align-items:center;gap:12px;border:1px solid var(--hair);
         border-radius:999px;padding:11px 22px;background:rgba(255,255,255,.7);}
     .sc .chap i{width:10px;height:10px;border-radius:50%;background:var(--yellow);}
@@ -611,7 +609,6 @@ def build_scene(s, W, H):
           <div class="glow" data-layout-allow-overflow></div>
           <div class="wrap">
             <div class="hdr">
-              <span class="mk"></span>
               <span class="chap"><i></i><b>%(no)s / %(tno)s</b></span>
             </div>
             %(body)s
@@ -692,6 +689,10 @@ def build_captions(W, H):
 def build_root(landscape):
     W, H = (1920, 1080) if landscape else (1080, 1920)
     folder = "compositions-16x9" if landscape else "compositions"
+    # 常驻 logo 与场景内的对齐基准对齐：场景 .wrap 的内边距（横屏 56px/72px，竖屏 64px/64px），
+    # 再减去白卡底衬自身的内边距（14px / 18px），让 logo 本身落在和内页同一个位置。
+    padx, pady = (72, 56) if landscape else (64, 64)
+    bx, by = padx - 18, pady - 14
     hosts = []
     for i, s in enumerate(SCENES):
         hosts.append(
@@ -728,6 +729,13 @@ def build_root(landscape):
       .wipe{position:absolute;top:0;left:-%(W)dpx;width:%(W)dpx;height:%(H)dpx;}
       #wipeA{background:#0B1C36;}
       #wipeB{background:#FFD400;}
+      /* 常驻品牌层：完整 logo 每一帧都在。z-index 夹在转场(50)与字幕(80)之间，
+         所以转场推过来也盖不住它。白卡底衬让同一枚深色 logo 在纸白 / 墨蓝 / 满黄三种底上都看得清。 */
+      #brandbar{position:absolute;top:%(by)dpx;left:%(bx)dpx;padding:14px 18px;border-radius:18px;
+        background:rgba(255,255,255,.94);box-shadow:0 6px 24px rgba(11,28,54,.14);
+        z-index:70;pointer-events:none;}
+      #brandbar .brandlogo{display:block;width:329px;height:44px;
+        background:url(assets/logo-zaien.png) left center/contain no-repeat;}
     </style>
   </head>
   <body>
@@ -741,6 +749,9 @@ def build_root(landscape):
         <div class="wipe" id="wipeA" data-layout-allow-overflow></div>
         <div class="wipe" id="wipeB" data-layout-allow-overflow></div>
       </div>
+      <div id="brandbar" data-layout-ignore>
+        <span class="brandlogo"></span>
+      </div>
       <audio id="vo" data-start="0" data-duration="%(total)s" data-track-index="3"
              src="assets/audio/narration.wav" data-volume="1"></audio>
     </div>
@@ -751,7 +762,8 @@ def build_root(landscape):
     </script>
   </body>
 </html>
-""" % dict(W=W, H=H, total=fx(TOTAL), hosts=host_block, wires="\n".join(wires), folder=folder)
+""" % dict(W=W, H=H, total=fx(TOTAL), hosts=host_block, wires="\n".join(wires), folder=folder,
+           bx=bx, by=by)
 
 
 def main():

@@ -58,6 +58,10 @@ tl.fromTo("#wipeB", { x: W }, { x: 2 * W, duration: .26, ease: "power3.inOut", i
 
 色块用 `left:-W` 定位（不用 CSS `transform`），偏移全部交给 GSAP 的 `x`，避免 `gsap_css_transform_conflict`。字幕轨的层级要高于转场层，转场期间字幕继续可读。
 
+**常驻 logo 的层级排在转场之上。** 视频里完整 logo 要每一帧都在，所以它必须和转场层、字幕层排在同一条 z-index 序列里：
+转场层 50 → 常驻品牌层 70 → 字幕层 80。品牌层放根层、不进任何场景的入场动画，转场色块推过来也盖不住它。
+（`assets/video-template/scripts/build_scenes.py` 的 `#brandbar` 就是这么落的。）
+
 ## 数据动效
 
 | 需求 | 做法 |

@@ -19,6 +19,9 @@
 - 2026-10-09 移除公司名文字后复检：竖屏 / 横屏两套 composition 均重新生成成功；用一份合成 schedule + 静音音轨跑
   `hyperframes check`，Lint / Runtime / Motion 0 error 0 warning、Layout 0 error 0 warning（仅字幕交叠的 info）、
   Contrast 83/83 全过；抽帧确认顶部只剩一枚完整 logo，画面内无公司名。
+- 2026-10-09 logo 改为"每一帧都在"后复检：logo 从场景头部移到根层 `#brandbar`（`z-index:70`，夹在转场 50 与字幕 80 之间），
+  横屏 `top:42px / left:54px`、竖屏 `top:50px / left:46px`；`hyperframes check` 仍为 0 error 0 warning、Contrast 83/83；
+  在 0.2s（首帧）、12.9s 与 29.6s（**转场进行中**）、40s（纸白底）抽帧，四种情况下 logo 都完整可见。
 
 改动模板、`scripts/render_poster.js` 或视频生成器后请重跑这几条自检。
 
@@ -57,6 +60,8 @@ python <project>/scripts/build_scenes.py --orient=v                     # 生成
 python <project>/scripts/build_scenes.py --orient=h                     # 生成横屏 compositions-16x9/ + index.html
 npx hyperframes check                                                    # 必须 0 error / 0 warning
 npx hyperframes snapshot --at 0.5,1.5,8,45,90,140                        # 抽帧肉眼确认（0.5/1.5 是开场钩子帧）
+# 再补一次「转场帧」：把每一章切点前 0.1–0.2s 的时间点也传进去，确认常驻 logo 没被转场色块盖住
+npx hyperframes snapshot --at 12.9,29.6,50.4
 npx hyperframes render --quality looks --fps 30 --output renders/final.mp4
 ```
 
@@ -89,13 +94,14 @@ npx hyperframes render --quality looks --fps 30 --output renders/final.mp4
 | `hyperframes lint` | 0 error；`composition_file_too_large` 之类 warning 可接受但要说明 |
 | `hyperframes check` | Lint / Runtime / Layout / Motion 全 0，Contrast 全过 |
 | 布局审计报错 | 溢出与遮挡要么修，要么用 `data-layout-allow-overflow` / `data-layout-allow-occlusion` 明确标注为有意设计 |
-| 抽帧 | 0.5s / 1.5s 开场帧必须是钩子帧（≤16 字、两行、字号差 ≥2.5 倍）；每一场的 hero frame（元素最多那一帧）都要看一眼：标题不折行成孤字、字幕不压内容、深底卡片里的文字不是同色 |
+| 抽帧 | 0.5s / 1.5s 开场帧必须是钩子帧（≤16 字、两行、字号差 ≥2.5 倍）；**每个转场区间也要抽一帧**，确认 logo 没被转场遮罩盖住；每一场的 hero frame（元素最多那一帧）都要看一眼：标题不折行成孤字、字幕不压内容、深底卡片里的文字不是同色 |
 | 成片 | 用 `ffprobe` 确认分辨率、帧率、时长、音轨，并用 `volumedetect` 确认旁白有声（mean 约 -22dB） |
 | 排版强度（尤其纯文字画面） | 钩子 ≤16 字且两行内，与说明文字字号差 ≥ 2.5 倍，纯文字画面留白 ≥ 35%，没有孤字行；一屏只有一个记忆点（[typography.md](typography.md)） |
 | 版式轮换 | 同一批内容相邻成品不用同一个版式原型、不用同一种底色；封面一律 3:4 |
 | 外部素材 | 每张素材都有台账（来源 URL / 作者 / 许可 / 是否署名）；无第三方 logo、无水印；照片做过墨蓝叠色 / 去饱和统一处理（[asset-sourcing.md](asset-sourcing.md)） |
 | 文案与敏感词 | 画面文字、字幕、封面标题、简介、标签、配音台本全部过一遍 [compliance.md](compliance.md)；命中项已替换；发布平台差异项单独确认 |
-| 品牌线索 | **每一张图都要带完整 logo**（海报 / 长图 / 社媒图＝页眉左端，封面＝左上角，品牌落版型可居中但同一批一致），每张只出现一次；长图切分、轮播、九宫格的每一张切片都要有；视频全程在固定位置常驻。画面与视频内不出现任何公司名称文字（页脚、落版、水印、字幕、图注、片尾都不写）；logo 不裁剪、不缩小到看不清 |
+| 品牌线索（图） | **每一张图都要带完整 logo**（海报 / 长图 / 社媒图＝页眉左端，封面＝左上角，品牌落版型可居中但同一批一致），每张只出现一次；长图切分、轮播、九宫格的每一张切片都要有。画面内不出现任何公司名称文字（页脚、落版、水印、图注都不写）；logo 不裁剪、不缩小到看不清 |
+| 品牌线索（视频） | **每一帧都要有完整 logo**：根层常驻、层级压过转场遮罩，转场那一帧也不被盖住；logo 不进场景动画、不淡入淡出；画面与字幕不出现公司名称文字 |
 
 ## 常见坑
 
