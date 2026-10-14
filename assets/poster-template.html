@@ -37,6 +37,14 @@
     --ink:#14283B; --ink-soft:#5A6B7C; --muted:#8B98A6;
     --green:#12B981; --red:#E4483B;
     --hair:rgba(11,28,54,.12); --hair-w:rgba(255,255,255,.16);
+    /* ---- 底色基调解禁（2026-10-14）-----------------------------------
+       墨蓝从「写死的深底」变成「--base 的默认值」。要换底色基调，在根元素补一句：
+         <div class="poster dark" style="--base:#192B36; --base-2:#20363F; --base-deep:#101F2A">
+       取值从 references/palette-library.md 的 60 套色卡里挑该卡的最暗一格。
+       默认值就是墨蓝，已有文件一行都不用改。                              */
+    --base:var(--navy); --base-2:var(--navy-2); --base-deep:var(--navy-deep);
+    /* 次强调：一屏最多一处。默认信号蓝；换色卡时改成该卡的主色 */
+    --accent-2:#3B72CE;
     --font-cn:"HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
     --num:"Bahnschrift","Segoe UI",sans-serif;
     --pad:64px;
@@ -108,7 +116,7 @@
   .half{background:var(--card);border-radius:28px;padding:26px 28px;box-shadow:0 6px 24px rgba(11,28,54,.07);}
   .half h3{font-size:32px;font-weight:700;letter-spacing:1.2px;color:var(--navy);}
   .half p{margin-top:12px;font-size:24px;line-height:1.55;color:var(--ink-soft);}
-  .half.dark{background:var(--navy);}
+  .half.dark{background:var(--base);}
   .half.dark h3{color:#fff;}
   .half.dark p{color:rgba(255,255,255,.76);}
 
@@ -137,7 +145,7 @@
   .cta .tx{margin-top:12px;font-size:25px;line-height:1.5;color:rgba(11,28,54,.84);max-width:640px;}
   .cta .rgt{margin-left:auto;text-align:right;padding-left:26px;border-left:1px solid rgba(11,28,54,.22);}
   .cta .rgt .k{font-size:20px;font-weight:700;letter-spacing:1.8px;color:rgba(11,28,54,.72);}
-  .cta .rgt .keep{display:inline-block;margin-top:12px;background:var(--navy);color:#fff;font-size:22px;
+  .cta .rgt .keep{display:inline-block;margin-top:12px;background:var(--base);color:#fff;font-size:22px;
     font-weight:700;letter-spacing:2.6px;border-radius:999px;padding:14px 26px;}
 
   /* ---------- 页脚：服务线 ＋ 免责（不放联系方式、不写公司名、不重复 logo） ---------- */
@@ -154,10 +162,15 @@
 
   /* ============================================================
      底色形态切换：同一骨架换一个 class
-       .poster.dark  → 深底（墨蓝铺满，数据压在深底上）
-       .poster.alert → 满黄（品牌黄铺满，文字用墨蓝）
+       .poster        → 浅底（纸白铺满）
+       .poster.dark   → 深底（--base 铺满；默认为墨蓝，可换成任一套色卡的深端锚点）
+       .poster.alert  → 满黄（品牌黄铺满，文字用墨蓝）
+     三种形态是「同一套色的三种铺法」。深底不再是墨蓝专属——
+     在根元素上写 --base / --base-2 即换成色卡底色，其余的深底细节（反白 logo、
+     半透明卡片、白色阶梯）自动跟着走。
+     品牌黄 #FFD400 是唯一锁定的品牌常量：三种形态里都必须有它在场。
      ============================================================ */
-  .poster.dark{background:var(--navy);}
+  .poster.dark{background:var(--base);}
   /* 深底必须换反白 logo：深色 logo 压在墨蓝上等于看不见 */
   .poster.dark .header .logo.light-only{display:none;}
   .poster.dark .header .logo.dark-only{display:block;height:48px;}
@@ -168,7 +181,7 @@
   .poster.dark .sec .en,.poster.dark .sec .meta{color:rgba(255,255,255,.64);}
   .poster.dark .sec .ln{background:var(--hair-w);}
   .poster.dark .hero{background:rgba(255,255,255,.06);border:1px solid var(--hair-w);}
-  .poster.dark .wide,.poster.dark .half,.poster.dark .ladder{background:var(--navy-2);box-shadow:none;}
+  .poster.dark .wide,.poster.dark .half,.poster.dark .ladder{background:var(--base-2);box-shadow:none;}
   .poster.dark .wide h3,.poster.dark .half h3,.poster.dark .ladder .hd b{color:#fff;}
   .poster.dark .wide p,.poster.dark .half p,.poster.dark .ladder .r .k{color:rgba(255,255,255,.76);}
   .poster.dark .wide .tag{border-color:var(--yellow);color:var(--yellow);}
@@ -182,13 +195,13 @@
 
   .poster.alert{background:var(--yellow);}
   .poster.alert .dots{background-image:radial-gradient(rgba(11,28,54,.14) 1.4px,rgba(11,28,54,0) 1.5px);}
-  .poster.alert .header .topic i{background:var(--navy);}
+  .poster.alert .header .topic i{background:var(--base);}
   .poster.alert .wide,.poster.alert .half,.poster.alert .ladder,.poster.alert .sec .ln{background:var(--card);}
   /* 满黄底上，核心结论卡必须保持深底，否则白字会压在白卡上 */
-  .poster.alert .half.dark{background:var(--navy);}
+  .poster.alert .half.dark{background:var(--base);}
   .poster.alert .half.dark h3{color:#fff;}
   .poster.alert .half.dark p{color:rgba(255,255,255,.76);}
-  .poster.alert .cta{background:var(--navy);}
+  .poster.alert .cta{background:var(--base);}
   .poster.alert .cta .lb,.poster.alert .cta .tx{color:#fff;}
   .poster.alert .cta .tx{color:rgba(255,255,255,.84);}
   .poster.alert .cta .rgt{border-left-color:var(--hair-w);}
