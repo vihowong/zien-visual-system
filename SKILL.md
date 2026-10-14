@@ -121,3 +121,10 @@ metadata:
   不用极限词与承诺性表述，不写具体税率结论，涉及规定的表述统一写「以最新规定为准」，不放站外联系方式。
 
 具体命令、门槛与自查步骤见 [references/production.md](references/production.md)。
+
+**改了模板或要换品牌色时**，先跑一次品牌色审计——它保证品牌色只在令牌一处定义，
+不会出现"改了海报、视频还是旧色"这种静默不同步：
+
+```bash
+python scripts/check_brand_tokens.py --strict
+```

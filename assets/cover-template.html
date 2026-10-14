@@ -30,6 +30,11 @@
     --ink:#14283B; --ink-soft:#5A6B7C; --muted:#8B98A6;
     --green:#12B981; --red:#E4483B;
     --hair:rgba(11,28,54,.12); --hair-w:rgba(255,255,255,.16);
+    /* 底色基调解禁（2026-10-14）：与海报模板同一套变量。
+       默认值即墨蓝；换底色族时给 .cover.brand 补 --base / --base-2 / --base-deep 三个值，
+       或直接改这里的默认值。取值见 references/palette-library.md 的色卡深端锚点。 */
+    --base:var(--navy); --base-2:var(--navy-2); --base-deep:var(--navy-deep);
+    --accent-2:#3B72CE;
     --font-cn:"HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
     --num:"Bahnschrift","Segoe UI",sans-serif;
     --pad:56px;
@@ -44,7 +49,7 @@
     background-size:32px 32px;}
   .cover.alert{background:var(--yellow);}
   .cover.alert .dots{background-image:radial-gradient(rgba(11,28,54,.14) 1.4px,rgba(0,0,0,0) 1.5px);}
-  .cover.brand{background:linear-gradient(165deg,#12395c 0%,var(--navy) 55%,var(--navy-deep) 100%);}
+  .cover.brand{background:linear-gradient(165deg,var(--base-2) 0%,var(--base) 55%,var(--base-deep) 100%);}
   .cover.brand .dots{background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,rgba(0,0,0,0) 1.5px);}
 
   /* ---------- 页眉：完整 logo + 主题（不写公司名） ---------- */

@@ -59,6 +59,11 @@ TOKENS = """
       --ink:#14283B; --ink-soft:#5A6B7C; --muted:#8B98A6;
       --green:#12B981; --red:#E4483B;
       --hair:rgba(11,28,54,.12); --hair-w:rgba(255,255,255,.16);
+      /* 底色基调解禁（2026-10-14）：与静态图模板同一套变量。
+         默认值即墨蓝，换底色族时在根元素补 --base / --base-2 / --base-deep 三个值即可
+         （取值见 references/palette-library.md 的色卡深端锚点）。 */
+      --base:var(--navy); --base-2:var(--navy-2); --base-deep:var(--navy-deep);
+      --accent-2:#3B72CE;
       --num:"Bahnschrift",sans-serif;
     }
 """
@@ -653,10 +658,10 @@ def build_captions(W, H):
       justify-content:center;pointer-events:none;
       font-family:"HarmonyOS Sans SC",sans-serif;-webkit-font-smoothing:antialiased;}
     .cap{position:absolute;left:56px;right:56px;height:190px;display:flex;align-items:center;justify-content:center;opacity:0;}
-    .cap .pill{display:block;max-width:968px;text-align:center;background:#061225;
+    .cap .pill{display:block;max-width:968px;text-align:center;background:var(--base-deep);
       border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:20px 38px;
       font-size:54px;line-height:1.28;font-weight:700;letter-spacing:1px;color:#fff;}
-    .cap .pill b{font-family:"Bahnschrift",sans-serif;font-weight:700;color:#FFD400;letter-spacing:.5px;}
+    .cap .pill b{font-family:"Bahnschrift",sans-serif;font-weight:700;color:var(--yellow);letter-spacing:.5px;}
     @media (min-aspect-ratio: 1/1){
       .caplayer{bottom:120px;height:150px;}
       .cap{left:220px;right:220px;height:150px;}
@@ -720,15 +725,15 @@ def build_root(landscape):
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
       *{margin:0;padding:0;box-sizing:border-box;}
-      html,body{width:%(W)dpx;height:%(H)dpx;overflow:hidden;background:#061225;}
-      #root{position:relative;width:100%%;height:100%%;overflow:hidden;background:#061225;}
+      html,body{width:%(W)dpx;height:%(H)dpx;overflow:hidden;background:var(--base-deep);}
+      #root{position:relative;width:100%%;height:100%%;overflow:hidden;background:var(--base-deep);}
       .host{position:absolute;top:0;left:0;width:%(W)dpx;height:%(H)dpx;z-index:1;}
       #captions{position:absolute;top:0;left:0;width:%(W)dpx;height:%(H)dpx;z-index:80;pointer-events:none;}
       #wipelayer{position:absolute;top:0;left:0;width:%(W)dpx;height:%(H)dpx;z-index:50;
         overflow:hidden;pointer-events:none;}
       .wipe{position:absolute;top:0;left:-%(W)dpx;width:%(W)dpx;height:%(H)dpx;}
-      #wipeA{background:#0B1C36;}
-      #wipeB{background:#FFD400;}
+      #wipeA{background:var(--base);}
+      #wipeB{background:var(--yellow);}
       /* 常驻品牌层：完整 logo 每一帧都在。z-index 夹在转场(50)与字幕(80)之间，
          所以转场推过来也盖不住它。白卡底衬让同一枚深色 logo 在纸白 / 墨蓝 / 满黄三种底上都看得清。 */
       #brandbar{position:absolute;top:%(by)dpx;left:%(bx)dpx;padding:14px 18px;border-radius:18px;

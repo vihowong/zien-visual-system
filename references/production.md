@@ -22,6 +22,22 @@
 - 2026-10-09 logo 改为"每一帧都在"后复检：logo 从场景头部移到根层 `#brandbar`（`z-index:70`，夹在转场 50 与字幕 80 之间），
   横屏 `top:42px / left:54px`、竖屏 `top:50px / left:46px`；`hyperframes check` 仍为 0 error 0 warning、Contrast 83/83；
   在 0.2s（首帧）、12.9s 与 29.6s（**转场进行中**）、40s（纸白底）抽帧，四种情况下 logo 都完整可见。
+- 2026-10-14 品牌色令牌化复检：三个模板 / 生成器（`poster-template.html`、`cover-template.html`、
+  `video-template/scripts/build_scenes.py`）此前各自写死了品牌色——审计出 6 处绕过令牌的字面量
+  （视频模板里 3 处 `#061225`、1 处 `#0B1C36`、2 处 `#FFD400`）。已全部改成 `var(--token)`，
+  并给三处都补上 `--base` / `--base-2` / `--base-deep` / `--accent-2` 变量层。
+  复检：默认深底渲染色值仍是 `#0B1C36`（向后兼容）、封面仍是纸白 `#F8F8F8`、
+  视频模板令牌在真实渲染里解析为 `(6,18,37)` / `(255,212,0)` / `(11,28,54)`，全部正确。
+
+**品牌色审计（每次改模板或换品牌色前必跑）**：
+
+```bash
+python scripts/check_brand_tokens.py            # 报告所有绕过令牌的品牌色字面量
+python scripts/check_brand_tokens.py --strict   # 有违规时退出码 1
+```
+
+品牌色**只允许出现在 `--token:值` 的声明行上**。换品牌黄 / 换底色族时，应当只动令牌一处就全局生效；
+这个脚本就是用来保证"只动一处"真的成立的——不同步的地方它会直接点出来。
 
 改动模板、`scripts/render_poster.js` 或视频生成器后请重跑这几条自检。
 
