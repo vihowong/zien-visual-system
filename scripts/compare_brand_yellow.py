@@ -16,6 +16,7 @@
 import argparse
 import colorsys
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -25,9 +26,9 @@ TEMPLATE = ROOT / "assets" / "poster-template.html"
 OUT_JPG = ROOT / "assets" / "brand-yellow-comparison.jpg"
 
 CANDIDATES = [
-    ("visual-system 现用令牌", "#FFD400", "视觉系统当前值"),
+    ("现用令牌（2026-10-14 起）", "#E8D91B", "统一后的品牌黄"),
     ("账号实测黄系均值", "#E9D21A", "47 条封面量出来的均值"),
-    ("文章技能锁定值", "#E8D91B", "zien-wechat-article 用值"),
+    ("高冲击变体 --yellow-hot", "#FFD400", "满黄形态可选，非默认"),
 ]
 TEXTS = [("墨蓝 #0B1C36", "#0B1C36"), ("正文墨 #14283B", "#14283B"),
          ("墨蓝深端 #061225", "#061225"), ("白 #FFFFFF", "#FFFFFF")]
@@ -85,9 +86,13 @@ def render():
     tpl = TEMPLATE.read_text(encoding="utf-8")
     node_modules = os.environ.get("ZIEN_NODE_MODULES", "")
     env = dict(os.environ, ZIEN_NODE_MODULES=node_modules)
+    # 不写死被替换的值——否则令牌一改这个脚本就静默失效（它曾经写成 #FFD400）
+    decl = re.compile(r"--yellow:\s*#[0-9A-Fa-f]{6}")
+    if not decl.search(tpl):
+        sys.exit("模板里找不到 --yellow 声明，无法比对")
     shots = []
     for name, yellow, note in CANDIDATES:
-        html = tpl.replace("--yellow:#FFD400;", f"--yellow:{yellow};")
+        html = decl.sub(f"--yellow:{yellow}", tpl, count=1)
         html = html.replace('<div class="poster">', '<div class="poster alert">')
         hp = ROOT / f"_yellow-{yellow.lstrip('#')}.html"
         pp = ROOT / f"_yellow-{yellow.lstrip('#')}.png"
