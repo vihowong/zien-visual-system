@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """品牌黄取值对照：把候选黄渲成满黄色稿，并算出客观差异与对比度。
 
-用途：品牌黄令牌目前有两个值在流通——
-  · zien-visual-system 用 #FFD400
-  · zien-wechat-article 锁定 #E8D91B
-而本技能自己的实测记录（47 条封面）写的是黄系均值 #E9D21A。
-这个脚本把三者的差异与后果算清楚，供品牌方定稿；**它不改任何令牌**。
+用途：品牌黄令牌由品牌方定稿为 #FFD400（2026-10-15）。这个脚本把
+【现用值 / 账号历史实测均值 / 上一版曾用值】三者的差异与后果算清楚，
+供复核；**它不改任何令牌**。
+
+  · 现用令牌          #FFD400 —— 品牌方定稿值
+  · 账号实测黄系均值  #E9D21A —— 47 条封面量出来的（仅为参考，非现用值）
+  · 上一版曾用值      #E8D91B —— 2026-10-14 短暂使用，已被取代
+
+现用值比账号历史用色更饱和更亮（S/V 都是 1.000）。这是刻意的：满黄形态要更强冲击力。
+墨蓝 #0B1C36 在三种黄上对比度分别是 11.89 / 11.10 / 11.65:1，都远超 4.5:1 门槛。
 
 用法
   python scripts/compare_brand_yellow.py            # 只出数字
@@ -26,9 +31,9 @@ TEMPLATE = ROOT / "assets" / "poster-template.html"
 OUT_JPG = ROOT / "assets" / "brand-yellow-comparison.jpg"
 
 CANDIDATES = [
-    ("现用令牌（2026-10-14 起）", "#E8D91B", "统一后的品牌黄"),
-    ("账号实测黄系均值", "#E9D21A", "47 条封面量出来的均值"),
-    ("高冲击变体 --yellow-hot", "#FFD400", "满黄形态可选，非默认"),
+    ("现用令牌", "#FFD400", "品牌方 2026-10-15 定稿"),
+    ("账号实测黄系均值", "#E9D21A", "47 条封面量出来的均值（仅参考）"),
+    ("2026-10-14 曾用值", "#E8D91B", "已被 #FFD400 取代"),
 ]
 TEXTS = [("墨蓝 #0B1C36", "#0B1C36"), ("正文墨 #14283B", "#14283B"),
          ("墨蓝深端 #061225", "#061225"), ("白 #FFFFFF", "#FFFFFF")]
@@ -106,7 +111,7 @@ def render():
         else:
             print(f"  渲染失败 {yellow}: {r.stderr[-200:]}", file=sys.stderr)
     for p in ROOT.glob("_yellow-*.html"):
-        p.unlink()
+        p.unlink(missing_ok=True)
 
     if not shots:
         print("没有渲出任何图，跳过对照图")
@@ -131,7 +136,7 @@ def render():
     sheet.save(OUT_JPG, quality=90, optimize=True)
     print(f"\n对照图已写入 {OUT_JPG.relative_to(ROOT)}  ({sheet.size[0]}x{sheet.size[1]})")
     for _, _, p in shots:
-        p.unlink()
+        p.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

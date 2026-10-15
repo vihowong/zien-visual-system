@@ -35,7 +35,7 @@ BRAND = {
     "#061225": "--base-deep（原 --navy-deep）",
     "#16305A": "--base-2（原 --navy-2）",
     "#FFD400": "--yellow",
-    "#E8D91B": "--yellow",
+    "#FFD400": "--yellow",
     "#E9D21A": "--yellow",
     "#3B72CE": "--accent-2",
     "#F8F8F8": "--paper",

@@ -55,8 +55,8 @@ def fx(v):
 TOKENS = """
     :root{
       --navy:#0B1C36; --navy-deep:#061225; --navy-2:#16305A;
-      --yellow:#E8D91B; --paper:#F8F8F8; --card:#FFFFFF;
-      --yellow-hot:#FFD400;   /* 满黄形态的高冲击变体，非默认 */
+      --yellow:#FFD400; --paper:#F8F8F8; --card:#FFFFFF;
+      --yellow-hot:#FFD400;   /* 预留的高冲击变体槽位，当前与 --yellow 同值 */
       --ink:#14283B; --ink-soft:#5A6B7C; --muted:#8B98A6;
       --green:#12B981; --red:#E4483B;
       --hair:rgba(11,28,54,.12); --hair-w:rgba(255,255,255,.16);

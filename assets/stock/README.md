@@ -201,6 +201,6 @@ CC BY-SA 要求演绎作品也以 CC BY-SA 发布——等于要求载恩的封�
 | `pairing_matches[0].cost` | 越低越贴（脚本把图的 dominant colours 与该配对两色逐色比过） |
 
 **用法**：整批内容只选一组配对（取第一张的建议即可），底色 = `base`、主色 = `main`；
-品牌黄 `#E8D91B` 另外单独放一处，面积 3–10%。
+品牌黄 `#FFD400` 另外单独放一处，面积 3–10%。
 
 重新计算：`cd assets/stock && python analyze_stock.py`

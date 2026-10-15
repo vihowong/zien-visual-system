@@ -31,7 +31,7 @@
 - 2026-10-14 品牌黄统一到 `#E8D91B`：原先本技能用 `#FFD400`，与文章技能不一致，
   且与账号实测黄系均值 `#E9D21A` 相差 34–36（`#E8D91B` 只差 7.1）。
   三个声明点（poster-template / cover-template / build_scenes）改为 `#E8D91B`，
-  `#FFD400` 保留为 `--yellow-hot` 高冲击变体。
+  原值 `#FFD400` 保留为 `--yellow-hot` 高冲击变体。（该决定已于 2026-10-15 被品牌方推翻，见下条。）
   令牌化之后这次改动**只需动三个值**，审计确认没有第二处漏网。
 
 **品牌色审计（每次改模板或换品牌色前必跑）**：
@@ -87,6 +87,12 @@ npx hyperframes render --quality looks --fps 30 --output renders/final.mp4
 ```
 
 关键约定：
+
+- 2026-10-15 品牌黄定稿为 `#FFD400`：品牌方指定值，取代 2026-10-14 的 `#E8D91B`。
+  仍只需改三个声明点（poster-template / cover-template / build_scenes），
+  `--yellow-hot` 因此与 `--yellow` 同值（保留结构，不删）。
+  另同步了 `stocklib.BRAND_YELLOW`、`analyze_stock.py` 的封面框色、
+  `compare_brand_yellow.py` 的候选表，以及两个技能的全部文档口径。
 
 - `scripts/content.py` 是唯一内容源：每个章节 = 一个场景（`scene` 字段决定原型），每条 `line` = 一句配音 + 一到多条字幕；改文案只改这里。
 - 场景文件由 `build_scenes.py` 生成，不要手改生成物；改版式就改生成器里的模板函数。
