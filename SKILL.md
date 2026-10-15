@@ -2,8 +2,8 @@
 name: zien-visual-system
 description: 载恩国际商务（ZIEN）商务视觉系统——用统一的配色、版式钩子、模块化卡片与动效语言，产出跨境商务服务类的海报、社媒图与短视频（含配音字幕），并查版权与平台敏感词。用于载恩品牌及同类企业服务/跨境商务/财税合规内容的视觉设计与视频制作，需要"正式但年轻、去 AI 感"的商务视觉时也适用。
 metadata:
-  version: "1.8.0"
-  updated: "2026-10-14"
+  version: "1.9.0"
+  updated: "2026-10-15"
   maintainer: "载恩国际商务（ZIEN）"
 ---
 
@@ -15,7 +15,7 @@ metadata:
 一次成品只用 **2–3 个颜色族**（见下方「2–3 色基调」）；**版式由内容定，模板只是起点，不是骨架**。
 
 **2026-10-14 两项解禁**：① 深底不再只能是墨蓝——墨蓝降为 `--base` 的默认值，可按题材换成
-[references/palette-library.md](references/palette-library.md) 里任一色卡的深端锚点；
+[references/pairing-library.md](references/pairing-library.md) 里任一配对的深端锚点；
 ② **品牌黄是唯一锁定的品牌常量**，三种铺法里都必须有它在场（浅底靠黄块、深底靠黄数字、满黄靠自身）。
 
 ## 六条底线
@@ -55,7 +55,7 @@ metadata:
 | 动手前的方案推演、反模板化自检 | — | [references/aesthetic-direction.md](references/aesthetic-direction.md) |
 | 抖音 / 小红书封面、账号内容规划 | — | [references/account-patterns.md](references/account-patterns.md) + `assets/cover-template.html`（示例起点，可自由重排） |
 | 网搜素材（照片 / 地图 / 图标 / 纹理）与版权 | — | [references/asset-sourcing.md](references/asset-sourcing.md)（含实测可用源）＋ [`assets/stock/README.md`](assets/stock/README.md)（抓取·去重·台账） |
-| **选配色**：60 套色卡、按角色配色法、深底锚点换色 | — | [references/palette-library.md](references/palette-library.md) |
+| **选配色**：43 组配对、按角色配色法、深底锚点换色 | — | [references/pairing-library.md](references/pairing-library.md) |
 | **照片怎么用**：图片+底色+文本三层、竖屏动线、对比度门槛、叠色归一 | — | [references/visual-design.md](references/visual-design.md) |
 | **选本期素材**：与往期不重复 | — | `python assets/stock/pick_stock.py --report` / `--plan`（说明见 `assets/stock/README.md`） |
 | 违规词 / 敏感词自查 | — | [references/compliance.md](references/compliance.md)（含平台差异与替换表） |
@@ -81,8 +81,8 @@ metadata:
   [references/layouts.md](references/layouts.md) 的判断表与原型菜单，换完仍要满足下面所有底线。骨架可换，底线不换。
 - **底色三种铺法 ＋ 深底锚点解禁**：纸白浅底 / 深底（`--base`，默认墨蓝 `#0B1C36`）/ 品牌黄满底——一次只用一种，
   靠"深色页与浅色页交替"出节奏。**深底不再只能是墨蓝**：在根元素上写
-  `style="--base:#192B36; --base-2:#20363F; --base-deep:#101F2A"` 即换成任一色卡的深端锚点
-  （取值见 [references/palette-library.md](references/palette-library.md)），反白 logo、半透明卡片、白色阶梯会自动跟着走。
+  `style="--base:#192B36; --base-2:#20363F; --base-deep:#101F2A"` 即换成任一配对的深端锚点
+  （取值见 [references/pairing-library.md](references/pairing-library.md)），反白 logo、半透明卡片、白色阶梯会自动跟着走。
 - **承载方式**：以卡片为主（白卡 / 墨蓝卡，圆角 20–44px）；骨架之外需要变化时，可用通栏表、中轴对读、时间轴、裸排版加 hairline。
 - **同一骨架三种底色**：浅底＝`<div class="poster">`、深底＝`.poster.dark`、满黄＝`.poster.alert`；换 class 即换形态，深底会自动换反白 logo、满黄会自动把收尾带转墨蓝。渲染色稿见 `assets/poster-template-preview*.png / .jpg`。
   **换底色族只写变量、不换 class**：给 `.poster.dark` 补 `--base` / `--base-2` / `--base-deep` 三个值即可，其余细节自动跟随。
@@ -92,8 +92,8 @@ metadata:
 - **配比纪律**：按角色分配，不按颜色数量分配——底色（场）60–75%、主色 15–25%、次色 ≤8%、**品牌黄 ≤20%（以块出现）**、中性余额。
   深底约三成、浅底约四成是账号历史节奏；信号蓝 `--accent-2`（默认 `#3B72CE`）是次强调，一屏最多一处；红绿只做数据语义。
 - **封面固定 3:4**：抖音 / 小红书封面一律 1080 × 1440；9:16 只做正文内页与视频画面，当封面会在网格里被裁掉。
-- **配色与成品形态无关**：三种铺法（浅底 / 深底 / 满黄）＋ 色卡底色**默认可用于主题封面、海报、宣传图、信息图与视频**；
-  一屏一个主张，信息落在白卡、色卡卡片或照片的安静区上。用户指明只做某一种形态时按指名执行。
+- **配色与成品形态无关**：三种铺法（浅底 / 深底 / 满黄）＋ 配对底色**默认可用于主题封面、海报、宣传图、信息图与视频**；
+  一屏一个主张，信息落在白卡、配对色卡片或照片的安静区上。用户指明只做某一种形态时按指名执行。
 - **要用照片时**：先读 [references/visual-design.md](references/visual-design.md)（三层结构、竖屏动线、对比度门槛），
   素材从 `assets/stock/` 里选（`pick_stock.py` 保证与往期不重复）。**文字要么整块坐在底色上，要么坐在照片的安静区上，绝不压在高频纹理上。**
 

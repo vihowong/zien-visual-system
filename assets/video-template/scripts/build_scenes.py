@@ -62,7 +62,7 @@ TOKENS = """
       --hair:rgba(11,28,54,.12); --hair-w:rgba(255,255,255,.16);
       /* 底色基调解禁（2026-10-14）：与静态图模板同一套变量。
          默认值即墨蓝，换底色族时在根元素补 --base / --base-2 / --base-deep 三个值即可
-         （取值见 references/palette-library.md 的色卡深端锚点）。 */
+         （取值见 references/pairing-library.md 的配对里较暗的一色）。 */
       --base:var(--navy); --base-2:var(--navy-2); --base-deep:var(--navy-deep);
       --accent-2:#3B72CE;
       --num:"Bahnschrift",sans-serif;

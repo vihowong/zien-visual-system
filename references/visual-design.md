@@ -3,7 +3,7 @@
 > 这一章解决"海报、封面、社媒图里怎么用照片，还能保证一眼读懂"。
 > 与 [zien-wechat-article](../zien-wechat-article/) 共用同一套框架，但**竖屏的阅读动线与横图不同**，
 > 所以数值按竖屏重算过。素材的明度、安静区、对比度、配色匹配见 `assets/stock/manifest.json`
-> （由 `assets/stock/analyze_stock.py` 实测生成），60 套底色见 [palette-library.md](palette-library.md)。
+> （由 `assets/stock/analyze_stock.py` 实测生成），60 套底色见 [pairing-library.md](pairing-library.md)。
 
 ## 一、三层结构
 
@@ -11,7 +11,7 @@
 
 | 层 | 占比 | 作用 | 从哪来 |
 | --- | --- | --- | --- |
-| **底色层**（场） | 60–75% | 定调、承载文字、给眼睛休息区 | [palette-library.md](palette-library.md) 的色卡，或纸白／满黄 |
+| **底色层**（场） | 60–75% | 定调、承载文字、给眼睛休息区 | [pairing-library.md](pairing-library.md) 的配色，或纸白／满黄 |
 | **图片层**（主体） | 15–35% | 提供"真实感"与行业暗示 | `assets/stock/img/`（已授权可商用） |
 | **文本层**（信息） | 5–12% | 说清是什么、给谁看 | 钩子 + 副标题 + ≤3 条数据 |
 
@@ -85,7 +85,7 @@ L1 与 L2 差约 2.2 倍、L2 与 L3 差约 1.4 倍。**同级之间低于 1.5 �
 | `recommend.contrast_raw` | ≥4.5 直接压字；不够用 `recommend.scrim_alpha_needed` |
 | `recommend.text_side` | 文字放 `left` 还是 `right`（脚本比过两侧的纹理密度与明度方差） |
 | `recommend.ink` | 白字还是近黑字 |
-| `card_matches[0]` | 底色用哪套色卡；`base_dark` / `base_light` 直接就是要填进 `--base` 的值 |
+| `pairing_matches[0]` | 底色用哪组配对；`base` 是要填进 `--base` 的值，`main` 是主色 |
 
 **一张成品最多 2 张外部素材**，同一批内容用同一套处理方式，保证看起来是"一个账号的图"。
 
