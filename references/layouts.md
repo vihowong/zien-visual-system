@@ -45,7 +45,7 @@
 4. 换底色族（2026-10-14 新增，深底不再是墨蓝专属）
    - 在根元素上补三个变量即可，**class 不用改**：
      `<div class="poster dark" style="--base:#192B36; --base-2:#20363F; --base-deep:#101F2A">`
-   - 取值从 [pairing-library.md](pairing-library.md) 的 43 组配对里挑该卡的最暗一格（`--base`）、相邻深一档（`--base-2`）、最深端（`--base-deep`）。
+   - 取值从 [pairing-library.md](pairing-library.md) 的 59 组配对里挑该卡的最暗一格（`--base`）、相邻深一档（`--base-2`）、最深端（`--base-deep`）。
    - 反白 logo、半透明卡片、白色数据阶梯、满黄底上的深色结论卡、CTA 带**都会自动跟着走**；
      自己新增的区块仍要补一条 `.poster.dark .你的class` 规则（见下面两条边界）。
    - 换了 `--base` 之后必须**重算一次文字对比度**（正文 ≥4.5:1、大字 ≥3:1），浅色配对当深底时尤其要查。

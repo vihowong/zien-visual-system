@@ -55,7 +55,7 @@ metadata:
 | 动手前的方案推演、反模板化自检 | — | [references/aesthetic-direction.md](references/aesthetic-direction.md) |
 | 抖音 / 小红书封面、账号内容规划 | — | [references/account-patterns.md](references/account-patterns.md) + `assets/cover-template.html`（示例起点，可自由重排） |
 | 网搜素材（照片 / 地图 / 图标 / 纹理）与版权 | — | [references/asset-sourcing.md](references/asset-sourcing.md)（含实测可用源）＋ [`assets/stock/README.md`](assets/stock/README.md)（抓取·去重·台账） |
-| **选配色**：43 组配对、按角色配色法、深底锚点换色 | — | [references/pairing-library.md](references/pairing-library.md) |
+| **选配色**：59 组配对、按角色配色法、深底锚点换色 | — | [references/pairing-library.md](references/pairing-library.md) |
 | **照片怎么用**：图片+底色+文本三层、竖屏动线、对比度门槛、叠色归一 | — | [references/visual-design.md](references/visual-design.md) |
 | **选本期素材**：与往期不重复 | — | `python assets/stock/pick_stock.py --report` / `--plan`（说明见 `assets/stock/README.md`） |
 | 违规词 / 敏感词自查 | — | [references/compliance.md](references/compliance.md)（含平台差异与替换表） |
